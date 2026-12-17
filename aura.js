@@ -134,6 +134,34 @@ function resize() {
   paint()
 }
 
+// Las chispas salen de la punta al completarse cada rama.
+function drawSparks(ctx, tip, progress) {
+  const count = mobile.matches ? 2 : 4
+  for (let i = 0; i < count; i++) {
+    const age = (progress - .61 - i * .035) / .28
+    if (age <= 0 || age >= 1) continue
+
+    const angle = tip.phase * .35 + i * 2.4 - 2.4
+    const dx = Math.sin(angle)
+    const dy = -Math.cos(angle)
+    const travel = (24 + 8 * i) * age
+    const x = tip.px + dx * travel
+    const y = tip.py + dy * travel - 15 * age
+    const length = 11 - 7 * age
+
+    ctx.globalAlpha = Math.sin(age * Math.PI)
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+    ctx.lineTo(x + dx * length, y + dy * length)
+    ctx.lineWidth = 5
+    ctx.strokeStyle = '#247aff80'
+    ctx.stroke()
+    ctx.lineWidth = 2
+    ctx.strokeStyle = '#d5faff'
+    ctx.stroke()
+  }
+}
+
 function paint() {
   ctx.clearRect(0, 0, width, height)
   for (const track of tracks) {
@@ -154,6 +182,7 @@ function paint() {
       ctx.save()
       ctx.translate(root.px, root.py)
       drawArc(ctx, nodes, (progress - birth) / (end - birth), track.thickness * .34, false)
+      drawSparks(ctx, nodes.at(-1), (progress - birth) / (end - birth))
       ctx.restore()
     }
     ctx.restore()
