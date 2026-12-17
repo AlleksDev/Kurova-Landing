@@ -12,15 +12,16 @@
   font-display: swap;
 }
 * { box-sizing: border-box }
-html { scroll-behavior: smooth; background: #040609; color: #fafbff; font: 100% Manrope, sans-serif }
+html { --header-height: 84px; scroll-padding-top: var(--header-height); scroll-behavior: smooth; background: #040609; color: #fafbff; font: 100% Manrope, sans-serif }
+body { padding-top: var(--header-height) }
 body, h1, h2, h3, p { margin: 0 }
 .wrap { width: min(86%, 1280px); margin-inline: auto; position: relative }
 a { color: inherit; text-decoration: none }
 button { font: inherit; color: inherit }
 button, summary { cursor: pointer }
 .bar, nav, .brand, .btn, .actions, .secondary, .eyebrow, article { display: flex; align-items: center }
-.bar { height: 84px; justify-content: space-between }
-header { position: relative; z-index: 2; background: #030508; border-bottom: 1px solid #171b25 }
+.bar { height: var(--header-height); justify-content: space-between }
+header { position: fixed; inset: 0 0 auto; z-index: 2; background: #030508; box-shadow: 0 1px #171b25 }
 .brand { gap: 9px; font: italic 800 32px Barlow,sans-serif; letter-spacing: .4px }
 .brand img { width: 43px }
 nav { gap: 40px; color: #c5ccdb; font-weight: 600; font-size: 14px }
@@ -32,7 +33,7 @@ nav a:hover, .secondary:hover, summary:hover, footer a:hover { color: #6897ff }
 .small { height: 44px; font-size: 14px; padding: 0 19px; gap: 12px }
 .small svg { width: 18px }
 .hero { position: relative; overflow: hidden; isolation: isolate; background: black; display: grid; align-items: center; min-height: clamp(600px,46vw,810px); padding: 64px 0 }
-.art { position: absolute; right: 0; top: 0; width: 93%; height: 100%; object-fit: cover; object-position: 50% 25%; z-index: -2 }
+.art { position: absolute; right: 0; top: 0; width: 93%; height: 100%; object-fit: cover; object-position: 50% top; z-index: -2 }
 .hero:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#020408 0%,#020408ee 21%,#020408aa 35%,transparent 58%),linear-gradient(transparent 80%,#040609aa); z-index: -1 }
 .eyebrow { font-size: 13px; color: #6494ff; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; gap: 14px }
 .eyebrow:before { content: ''; background: #336aff; width: 37px; height: 3px; transform: skew(-28deg) }
@@ -85,15 +86,16 @@ footer img { max-width: 30px }
   .hero:before { background: linear-gradient(90deg,#020408 3%,#020408df 35%,transparent 78%) }
 }
 @media(max-width: 760px) {
-  .bar { height: 68px; gap: 13px }
+  html { --header-height: 68px }
+  .bar { gap: 13px }
   .brand { font-size: 24px; gap: 5px }
   .brand img { width: 31px }
   .small { margin-left: auto; font-size: 13px; padding: 0 12px; gap: 6px; min-height: 44px }
   #menu { order: 3; display: grid; place-items: center; width: 44px; height: 44px; border: none; padding: 0; background: none }
   nav { display: none; position: absolute; inset: 100% 0 auto; background: #090e18; padding: 24px }
-  nav.open { display: grid }
+  nav.open { display: grid; max-height: calc(100dvh - var(--header-height)); overflow-y: auto }
   .hero { min-height: 0; padding: clamp(230px,62vw,370px) 0 42px }
-  .art { width: 100%; height: clamp(370px,98vw,540px); object-position: 76% 15% }
+  .art { width: 100%; height: clamp(370px,98vw,540px); object-position: 76% top }
   .hero:before { background: linear-gradient(180deg,transparent 18%,#020408e0 33%,#020408 57%),linear-gradient(90deg,#02040899,transparent 70%) }
   .eyebrow { font-size: .75rem; gap: 10px }
   h1 { font-size: min(18.7vw,102px); margin-block: 14px 22px }
@@ -107,7 +109,7 @@ footer img { max-width: 30px }
   footer { font-size: 12px }
   footer .brand { font-size: 19px }
 }
-.skip { position: absolute; left: 1rem; top: -10rem; z-index: 4; padding: 14px; background: #071d50 }
+.skip { position: fixed; left: 1rem; top: -10rem; z-index: 4; padding: 14px; background: #071d50 }
 .skip:focus { top: 1rem }
 :focus-visible { outline: 3px solid white; outline-offset: 4px; box-shadow: 0 0 0 6px #123680 }
 section { scroll-margin-top: 1rem }
