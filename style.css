@@ -13,7 +13,6 @@
 }
 * { box-sizing: border-box }
 html { --header-height: 84px; scroll-padding-top: var(--header-height); scroll-behavior: smooth; background: #040609; color: #fafbff; font: 100% Manrope, sans-serif }
-body { padding-top: var(--header-height) }
 body, h1, h2, h3, p { margin: 0 }
 .wrap { width: min(86%, 1280px); margin-inline: auto; position: relative }
 a { color: inherit; text-decoration: none }
@@ -21,19 +20,55 @@ button { font: inherit; color: inherit }
 button, summary { cursor: pointer }
 .bar, nav, .brand, .btn, .actions, .secondary, .eyebrow, article { display: flex; align-items: center }
 .bar { height: var(--header-height); justify-content: space-between }
-header { position: fixed; inset: 0 0 auto; z-index: 2; background: #030508; box-shadow: 0 1px #171b25 }
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  background: #040811f5;
+}
+header.over-hero { background: transparent }
+header.over-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -22px;
+  pointer-events: none;
+  background: linear-gradient(#01040af7, #020615e6 53%, transparent);
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  header.over-hero::before {
+    backdrop-filter: blur(8px);
+    background: linear-gradient(110deg, #02050af0, #060d21c9 62%, #05143677);
+    mask-image: linear-gradient(black 57%, transparent);
+  }
+}
+header.over-hero nav { color: #fff }
 .brand { gap: 9px; font: italic 800 32px Barlow,sans-serif; letter-spacing: .4px }
 .brand img { width: 43px }
 nav { gap: 40px; color: #c5ccdb; font-weight: 600; font-size: 14px }
 nav a:hover, .secondary:hover, summary:hover, footer a:hover { color: #6897ff }
 #menu { display: none }
-.btn { justify-content: center; gap: 20px; background: #2055e9; padding: 0 27px; height: 56px; border-radius: 9px; font-weight: 800; border: 0; transition: background .2s }
+.btn { justify-content: center; gap: 20px; background: #2055e9; padding: 0 27px; height: 56px; border-radius: 9px; font-weight: 800; border: 0; transition: background-color .2s }
 .btn:hover { background: #1045de }
 .btn svg { width: 21px }
 .small { height: 44px; font-size: 14px; padding: 0 19px; gap: 12px }
 .small svg { width: 18px }
-.hero { position: relative; overflow: hidden; isolation: isolate; background: black; display: grid; align-items: center; min-height: clamp(600px,46vw,810px); padding: 64px 0 }
-.art { position: absolute; right: 0; top: 0; width: 93%; height: 100%; object-fit: cover; object-position: 50% top; z-index: -2 }
+.hero { position: relative; overflow: hidden; isolation: isolate; background: black; display: grid; align-items: center; min-height: calc(var(--header-height) + clamp(600px,46vw,810px)); padding: calc(var(--header-height) + 64px) 0 64px }
+/* El reflejo prolonga la ilustración detrás de la barra sin tapar al atleta. */
+.hero { --art-height: calc(100% - var(--header-height)); --art-x: 50% }
+.art, .hero::after {
+  position: absolute;
+  right: 0;
+  width: 93%;
+  height: var(--art-height);
+  z-index: -2;
+}
+.art { top: var(--header-height); object-fit: cover; object-position: var(--art-x) top }
+.hero::after {
+  content: '';
+  bottom: calc(100% - var(--header-height));
+  transform: scaleY(-1);
+  background: url('./kurova.webp') var(--art-x) top / cover no-repeat;
+}
 .hero:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#020408 0%,#020408ee 21%,#020408aa 35%,transparent 58%),linear-gradient(transparent 80%,#040609aa); z-index: -1 }
 .eyebrow { font-size: 13px; color: #6494ff; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; gap: 14px }
 .eyebrow:before { content: ''; background: #336aff; width: 37px; height: 3px; transform: skew(-28deg) }
@@ -74,7 +109,7 @@ details { color: #bec7da; line-height: 1.7; padding-block: 21px; border-bottom: 
 summary { color: white; font-weight: 700; display: flex; justify-content: space-between; gap: 15px }
 summary::-webkit-details-marker { display:none }
 summary:after { content: '+'; color: #5184ff }
-details[open] summary:after { content: '−' }
+details[open] summary:after { transform: rotate(45deg) }
 details[open] summary { margin-bottom: 10px }
 footer .brand { color: white; font-size: 24px }
 footer img { max-width: 30px }
@@ -94,9 +129,14 @@ footer img { max-width: 30px }
   #menu { order: 3; display: grid; place-items: center; width: 44px; height: 44px; border: none; padding: 0; background: none }
   nav { display: none; position: absolute; inset: 100% 0 auto; background: #090e18; padding: 24px }
   nav.open { display: grid; max-height: calc(100dvh - var(--header-height)); overflow-y: auto }
-  .hero { min-height: 0; padding: clamp(230px,62vw,370px) 0 42px }
-  .art { width: 100%; height: clamp(370px,98vw,540px); object-position: 76% top }
-  .hero:before { background: linear-gradient(180deg,transparent 18%,#020408e0 33%,#020408 57%),linear-gradient(90deg,#02040899,transparent 70%) }
+  .hero {
+    --art-height: clamp(370px,98vw,540px);
+    --art-x: 76%;
+    min-height: 0;
+    padding: calc(var(--header-height) + clamp(230px,62vw,370px)) 0 42px;
+  }
+  .art, .hero::after { width: 100% }
+  .hero:before { background: linear-gradient(180deg,transparent 24%,#020408e0 41%,#020408 62%),linear-gradient(90deg,#02040899,transparent 70%) }
   .eyebrow { font-size: .75rem; gap: 10px }
   h1 { font-size: min(18.7vw,102px); margin-block: 14px 22px }
   .intro { font-size: 16px; max-width: 27em }
@@ -142,6 +182,44 @@ header .bar { gap: 12px }
   footer.bar { gap: 5px; font-size: .8125rem }
   header .bar { gap: 4px }
   .actions { gap: 13px }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(10px) }
+}
+@keyframes draw {
+  from { transform: skew(-28deg) scaleX(0) }
+}
+@keyframes grow {
+  from { transform: scaleY(.65); opacity: .25 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow::before { transform-origin: left; animation: draw .42s ease-out }
+  h1, .hero .actions { animation: enter .44s ease-out backwards }
+  .hero .actions { animation-delay: .12s }
+  nav.open { animation: enter .18s ease-out }
+  .chart.seen span { transform-origin: bottom; animation: grow .42s ease-out backwards }
+  .chart.seen span:nth-child(2) { animation-delay: 50ms }
+  .chart.seen span:nth-child(3) { animation-delay: 100ms }
+  .chart.seen span:nth-child(4) { animation-delay: 150ms }
+  .btn svg, .secondary svg, summary::after { transition: transform .18s ease-out }
+  .btn:active { transform: scale(.98) }
+  @media (hover: hover) and (pointer: fine) {
+    .actions .btn:hover svg { transform: translateX(4px) }
+    .small:hover svg { transform: translate(2px,-2px) }
+    .secondary:hover svg { transform: translateY(3px) }
+    nav a { position: relative }
+    nav a::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 1px;
+      height: 2px;
+      background: #6494ff;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease-out;
+    }
+    nav a:hover::after { transform: scaleX(1) }
+  }
 }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

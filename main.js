@@ -24,3 +24,16 @@ document.addEventListener('keydown', event => {
     menu.focus()
   }
 })
+
+const header = document.querySelector('header')
+const heroObserver = new IntersectionObserver(([entry]) => {
+  header.classList.toggle('over-hero', entry.isIntersecting)
+})
+heroObserver.observe(document.querySelector('.hero'))
+
+const chartObserver = new IntersectionObserver(([entry], observer) => {
+  if (entry.intersectionRatio < 0.4) return
+  entry.target.classList.add('seen')
+  observer.disconnect()
+}, { threshold: 0.4 })
+chartObserver.observe(document.querySelector('.chart'))
