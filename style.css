@@ -12,13 +12,13 @@
   font-display: swap;
 }
 * { box-sizing: border-box }
-html { --header-height: 84px; scroll-padding-top: var(--header-height); scroll-behavior: smooth; background: #040609; color: #fafbff; font: 100% Manrope, sans-serif }
+html { --section-space: clamp(44px, 5vw, 76px); --header-height: 84px; scroll-padding-top: var(--header-height); scroll-behavior: smooth; background: #040609; color: #fafbff; font: 100% Manrope, sans-serif }
 body, h1, h2, h3, p { margin: 0 }
 .wrap { width: min(86%, 1280px); margin-inline: auto; position: relative }
 a { color: inherit; text-decoration: none }
 button { font: inherit; color: inherit }
 button, summary { cursor: pointer }
-.bar, nav, .brand, .btn, .actions, .secondary, .eyebrow, article { display: flex; align-items: center }
+.bar, nav, .brand, .btn, .actions, .secondary, article { display: flex; align-items: center }
 .bar { height: var(--header-height); justify-content: space-between }
 header {
   position: fixed;
@@ -42,17 +42,20 @@ header.over-hero::before {
   }
 }
 header.over-hero nav { color: #fff }
-.brand { gap: 9px; font: italic 800 32px Barlow,sans-serif; letter-spacing: .4px }
+.brand { min-height: 44px; gap: 9px; font: italic 800 32px Barlow,sans-serif; letter-spacing: .4px }
 .brand img { width: 43px }
 nav { gap: 40px; color: #c5ccdb; font-weight: 600; font-size: 14px }
-nav a:hover, .secondary:hover, summary:hover, footer a:hover { color: #6897ff }
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover, .secondary:hover, summary:hover, footer a:hover { color: #98baff }
+}
 #menu { display: none }
+#menu[aria-expanded="true"] .lucide-menu, #menu[aria-expanded="false"] .lucide-x { display: none }
 .btn { justify-content: center; gap: 20px; background: #2055e9; padding: 0 27px; height: 56px; border-radius: 9px; font-weight: 800; border: 0; transition: background-color .2s }
 .btn:hover { background: #1045de }
 .btn svg { width: 21px }
 .small { height: 44px; font-size: 14px; padding: 0 19px; gap: 12px }
 .small svg { width: 18px }
-.hero { position: relative; overflow: hidden; isolation: isolate; background: black; display: grid; align-items: center; min-height: calc(var(--header-height) + clamp(600px,46vw,810px)); padding: calc(var(--header-height) + 64px) 0 64px }
+.hero { position: relative; overflow: hidden; isolation: isolate; background: black; display: grid; align-items: center; min-height: calc(var(--header-height) + clamp(560px,44vw,780px)); padding: calc(var(--header-height) + 64px) 0 64px }
 /* El reflejo prolonga la ilustración detrás de la barra sin tapar al atleta. */
 .hero { --art-height: calc(100% - var(--header-height)); --art-x: 50% }
 .art, .hero::after {
@@ -70,35 +73,33 @@ nav a:hover, .secondary:hover, summary:hover, footer a:hover { color: #6897ff }
   background: url('./kurova.webp') var(--art-x) top / cover no-repeat;
 }
 .hero:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#020408 0%,#020408ee 21%,#020408aa 35%,transparent 58%),linear-gradient(transparent 80%,#040609aa); z-index: -1 }
-.eyebrow { font-size: 13px; color: #6494ff; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; gap: 14px }
-.eyebrow:before { content: ''; background: #336aff; width: 37px; height: 3px; transform: skew(-28deg) }
-h1,.split h2,:is(.values, .tools) > h2 { font: italic 800 clamp(92px,9.2vw,165px)/.87 Barlow,sans-serif; text-transform: uppercase; letter-spacing: -.025em; margin: 24px 0 30px -.025em }
+h1,.split h2,:is(.values, .tools, .faq) > h2 { font: italic 800 clamp(92px,9.2vw,165px)/.87 Barlow,sans-serif; text-transform: uppercase; letter-spacing: -.025em; margin: 0 0 26px -.025em }
 em { color: #477eff }
-.intro, .split p:not(.eyebrow) { font-size: clamp(17px,1.32vw,21px); line-height: 1.6; max-width: 24em; color: #c4cbd9; font-weight: 500 }
+.intro, .split p { font-size: clamp(17px,1.32vw,21px); line-height: 1.6; max-width: 24em; color: #c4cbd9; font-weight: 500 }
 .actions { margin-top: 34px; gap: 32px }
-.secondary { font-weight: 700; gap: 10px; font-size: 15px }
+.secondary { min-height: 44px; font-weight: 700; gap: 10px; font-size: 15px }
 #ventajas { background: linear-gradient(105deg,#080d17,#080b11); border-block: 1px solid #1c2535 }
 .benefits { display: grid; grid-template-columns: repeat(3,1fr); padding-block: 44px }
-article { align-items: start; gap: 20px; padding-inline: 3vw; border-left: 1px solid #232b39 }
+article { align-items: start; gap: 20px; padding-inline: clamp(16px,2vw,32px); border-left: 1px solid #232b39 }
 article:first-child { padding-left: 0; border: 0 }
 article:last-child { padding-right: 0 }
 article svg { color: #417cff; width: 35px; height: 35px; flex-shrink: 0; stroke-width: 1.9 }
 article p, footer { color: #a6b0c3; font-size: 1rem; line-height: 1.65 }
 article h2, h3 { font-size: 20px; margin-bottom: 7px }
-.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 100px; gap: 6%; border-bottom: 1px solid #202835 }
-.split h2,:is(.values, .tools) > h2 { font-size: clamp(50px,5.5vw,90px) }
-.steps { list-style: none; padding: 0; margin: 36px 0 0 }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: var(--section-space); gap: 6%; border-bottom: 1px solid #202835 }
+.split h2,:is(.values, .tools, .faq) > h2 { font-size: clamp(50px,5.5vw,90px) }
+.steps { list-style: none; padding: 0; margin: 28px 0 0 }
 .steps li { border-left: 3px solid #316aff; padding-left: 20px; margin-top: 24px }
-.split .steps p:not(.eyebrow) { font-size: 1rem; max-width: 47ch }
+.split .steps p { font-size: 1rem; max-width: 47ch }
 figure { margin: 0; padding: clamp(20px,3vw,44px); background: linear-gradient(145deg,#0f1b33,#070a12); border: 1px solid #263451; border-radius: 20px }
-figcaption { color: #8ab0ff; margin-bottom: 22px }
+figcaption { color: #adbcd5; margin-top: 14px; font-size: .875rem; line-height: 1.5 }
 figure h3 { font-size: 1.5rem }
 .chart { display: flex; justify-content: space-around; align-items: end; height: 220px; border-bottom: 1px solid #4a5771; background: repeating-linear-gradient(0deg,transparent 0 54px,#ffffff10 54px 55px) }
 .chart button { width: max(15%,44px); height: var(--height); border: 0; display: flex; justify-content: center; text-align: center; background: linear-gradient(#234d99,#102147); border-radius: 6px 6px 0 0; padding-top: 10px; font-weight: 800 }
 .chart button[aria-pressed="true"] { background: linear-gradient(#235dff,#143ba6) }
 .axis { display: flex; justify-content: space-between; color: #adbcd5; margin: 12px 0 24px }
-.split figure p:not(.eyebrow) { font-size: 1rem }
-.delta { min-height: 4.8em; font-weight: 800 }
+.split figure p { font-size: 1rem }
+.delta { min-height: 3.2em; font-weight: 800 }
 .delta span { display: block; color: #91b7ff; font-weight: 600 }
 .choices {
   display: flex;
@@ -121,13 +122,14 @@ figure .choices { margin-bottom: 20px }
   font-weight: 700;
   flex: 1 0 auto;
 }
-.choices [aria-pressed="true"] { background: #2055e9; color: white }
+.choices [aria-pressed="true"] { background: #1648c4; color: white; box-shadow: inset 0 0 0 1px #719eff }
 .chart button[aria-pressed="true"] { box-shadow: inset 0 3px #98dfff }
-.week { padding-block: 58px; border-bottom: 1px solid #202835 }
+.week { padding-block: var(--section-space); border-bottom: 1px solid #202835 }
 .week-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px }
-.week h2 { font: italic 800 clamp(36px,4vw,68px)/1 Barlow,sans-serif; margin-top: 15px; text-transform: uppercase }
+.week h2 { font: italic 800 clamp(36px,4vw,68px)/1 Barlow,sans-serif; margin: 0; text-transform: uppercase }
+.week > p { color: #bcc8dd; margin-top: 14px; line-height: 1.6 }
 .week .choices { width: min(100%, 310px) }
-.calendar { padding: 0; list-style: none; margin: 32px 0 0; display: grid; grid-template-columns: repeat(7,1fr); gap: 8px }
+.calendar { padding: 0; list-style: none; margin: 24px 0 0; display: grid; grid-template-columns: repeat(7,1fr); gap: 8px }
 .calendar li { padding: 22px 12px; color: #b5bed1; background: #090e17; border-top: 3px solid #293345; font-weight: 700 }
 .calendar span { display: block; margin-bottom: 14px; font-size: .875rem; color: #afc0dd; font-weight: 500 }
 .calendar .training { color: white; border-color: #407dff; background: linear-gradient(#112754,#09142b) }
@@ -142,20 +144,27 @@ figure .choices { margin-bottom: 20px }
 }
 @media (hover:hover) {
   .choices button[aria-pressed="false"]:hover { background: #162c51 }
-  .chart button:hover { outline: 2px solid #92bcff }
+  .chart button[aria-pressed="false"]:hover { box-shadow: inset 0 3px #a9ddff, inset 0 0 0 1px #81aaff }
 }
 .story { background: linear-gradient(120deg,#0b1d45,#080d18 65%) }
 .story p + p { margin-top: 20px }
-.story .split p:not(.eyebrow) { max-width: 48ch }
-.values, .tools { padding-block: 60px 32px; border-bottom: 1px solid #202835 }
+.story .split p { max-width: 48ch }
+.values, .tools, .faq { padding-block: var(--section-space); border-bottom: 1px solid #202835 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-details { color: #bec7da; line-height: 1.7; padding-block: 21px; border-bottom: 1px solid #232b39 }
-summary { color: white; font-weight: 700; display: flex; justify-content: space-between; gap: 15px }
+.values .benefits, .tools .benefits { padding-block: 8px 0 }
+.story h2 { margin-bottom: 0 }
+.faq { max-width: 980px }
+.faq h2 { line-height: 1 }
+details { color: #bec7da; line-height: 1.7; border-bottom: 1px solid #232b39 }
+summary { color: white; font-weight: 700; display: flex; justify-content: space-between; gap: 15px; padding-block: 17px }
 summary::-webkit-details-marker { display:none }
-summary:after { content: '+'; color: #5184ff }
-details[open] summary:after { transform: rotate(45deg) }
-details[open] summary { margin-bottom: 10px }
+summary svg { flex: none; width: 20px; color: #80aaff }
+details[open] summary svg { transform: rotate(180deg) }
+details[open] { padding-bottom: 18px }
+details[open] summary { color: #98baff; padding-bottom: 8px }
 footer .brand { color: white; font-size: 24px }
+footer a:last-child { gap: 6px }
+footer svg { width: 16px }
 footer img { max-width: 30px }
 @media(max-width: 950px) {
   nav { gap: 18px }
@@ -181,8 +190,7 @@ footer img { max-width: 30px }
   }
   .art, .hero::after { width: 100% }
   .hero:before { background: linear-gradient(180deg,transparent 24%,#020408e0 41%,#020408 62%),linear-gradient(90deg,#02040899,transparent 70%) }
-  .eyebrow { font-size: .75rem; gap: 10px }
-  h1 { font-size: min(18.7vw,102px); margin-block: 14px 22px }
+  h1 { font-size: min(18.7vw,102px); margin-bottom: 20px }
   .intro { font-size: 16px; max-width: 27em }
   .actions { margin-top: 24px; gap: 20px; flex-wrap: wrap }
   .actions a { font-size: 14px; gap: 7px }
@@ -216,9 +224,6 @@ header .bar { gap: 12px }
   .small { padding-inline: 10px }
   nav.open { gap: 6px; padding: 12px 22px }
   .split > *, .wrap { min-width: 0 }
-  .values, .tools { padding-block: 20px 0 }
-  :is(.values, .tools) > h2 { margin-bottom: 0 }
-  .hero .eyebrow { text-shadow: 0 1px 4px black; color: #91b7ff }
   footer.bar { height: auto; flex-wrap: wrap; padding-block: 14px; font-size: .875rem }
 }
 @media(max-width: 370px) {
@@ -230,16 +235,15 @@ header .bar { gap: 12px }
 @keyframes enter {
   from { opacity: 0; transform: translateY(10px) }
 }
-@keyframes draw {
-  from { transform: skew(-28deg) scaleX(0) }
-}
 @keyframes grow {
   from { transform: scaleY(.65); opacity: .25 }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .chart button { transition: height .32s ease-out }
+  .chart button { transition: height .32s ease-out, box-shadow .18s ease-out, transform .18s ease-out }
+  nav a, footer a, summary, .secondary { transition: color .16s ease-out }
+  .motion, .choices button { transition: background-color .16s ease-out }
+  .brand img, footer svg, .motion svg { transition: transform .18s ease-out }
   .calendar li { animation: enter .24s ease-out }
-  .hero .eyebrow::before { transform-origin: left; animation: draw .42s ease-out }
   h1, .hero .actions { animation: enter .44s ease-out backwards }
   .hero .actions { animation-delay: .12s }
   nav.open { animation: enter .18s ease-out }
@@ -247,12 +251,14 @@ header .bar { gap: 12px }
   .chart.seen button:nth-child(2) { animation-delay: 50ms }
   .chart.seen button:nth-child(3) { animation-delay: 100ms }
   .chart.seen button:nth-child(4) { animation-delay: 150ms }
-  .btn svg, .secondary svg, summary::after { transition: transform .18s ease-out }
+  .btn svg, .secondary svg, summary svg { transition: transform .18s ease-out }
   .btn:active { transform: scale(.98) }
   @media (hover: hover) and (pointer: fine) {
-    .actions .btn:hover svg { transform: translateX(4px) }
-    .small:hover svg { transform: translate(2px,-2px) }
-    .secondary:hover svg { transform: translateY(3px) }
+    .actions .btn:hover svg { transform: translateX(2px) }
+    .chart button[aria-pressed="false"]:hover, footer a:hover svg { transform: translateY(-2px) }
+    .brand:hover img { transform: translateX(2px) }
+    .motion:hover svg { transform: scale(1.06) }
+    .small:hover svg, .secondary:hover svg { transform: translateY(2px) }
     nav a { position: relative }
     nav a::after {
       content: '';

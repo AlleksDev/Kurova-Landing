@@ -3,7 +3,7 @@ const examples = [
     exercise: 'Press de banca con barra',
     context: 'Mejor serie de trabajo con 40 kg',
     values: [7, 8, 8, 10],
-    unit: 'reps'
+    unit: 'repeticiones'
   },
   {
     exercise: 'Sentadilla con barra',
@@ -28,9 +28,10 @@ function selectSession(index) {
   let comparison = 'Primera sesión del ejemplo'
   if (index > 0) {
     const change = values[index] - values[index - 1]
+    const changeUnit = unit === 'repeticiones' && Math.abs(change) === 1 ? 'repetición' : unit
     comparison = change === 0
       ? 'Igual que la sesión anterior'
-      : `${Math.abs(change)} ${unit} ${change > 0 ? 'más' : 'menos'} que la sesión anterior`
+      : `${Math.abs(change)} ${changeUnit} ${change > 0 ? 'más' : 'menos'} que la sesión anterior`
   }
   const result = document.querySelector('.delta')
   result.textContent = `${sessions[index]} · ${values[index]} ${unit}`

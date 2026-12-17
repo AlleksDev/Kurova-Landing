@@ -1,13 +1,25 @@
 import './examples.js'
 import { setAuraVisible } from './aura.js'
-import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler, Pause, Play } from 'lucide'
+import {
+  createIcons, Menu, X, ArrowDown, ArrowUp, ArrowRight, ChevronDown, CircleChevronDown,
+  ListChecks, ArrowLeftRight, WifiOff, SlidersHorizontal, CalendarCheck, LockKeyhole,
+  MapPin, Timer, Ruler, Pause, Play
+} from 'lucide'
 
-createIcons({ attrs: { 'aria-hidden': 'true' }, icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler, Pause, Play } })
+createIcons({
+  attrs: { 'aria-hidden': 'true' },
+  icons: {
+    Menu, X, ArrowDown, ArrowUp, ArrowRight, ChevronDown, CircleChevronDown,
+    ListChecks, ArrowLeftRight, WifiOff, SlidersHorizontal, CalendarCheck, LockKeyhole,
+    MapPin, Timer, Ruler, Pause, Play
+  }
+})
 
 const menu = document.querySelector('#menu')
 const nav = document.querySelector('#nav')
 
 function setMenu(open) {
+  menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
   nav.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
 }
