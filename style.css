@@ -274,28 +274,17 @@ header .bar { gap: 12px }
 .aura {
   position: absolute;
   pointer-events: none;
-  inset: var(--header-height) 0 0 39%;
-  z-index: -1;
-  overflow: hidden;
+  inset: var(--header-height) 0 auto;
+  height: var(--art-height);
+  z-index: -2;
 }
 .aura canvas {
-  position: absolute;
-  height: 52%;
-  top: 55%;
-  left: 3%;
-  mask-image: linear-gradient(transparent, black 22% 72%, transparent);
-  animation: rise 3.6s ease-in-out infinite -1.2s paused;
-}
-.aura canvas:nth-child(2) { left: 76%; top: 26%; animation-duration: 4.3s; animation-delay: -2.5s }
-.aura canvas:nth-child(3) { left: 49%; top: 72%; height: 42%; animation-duration: 3.1s; animation-delay: -.3s }
-.aura canvas:nth-child(4) { left: 9%; top: 16%; height: 37%; animation-delay: -2.2s }
-.aura canvas:nth-child(5) { left: 88%; top: 64%; height: 33%; animation-delay: -.5s }
-.aura.running canvas { animation-play-state: running }
-@keyframes rise {
-  0% { opacity: 0; transform: translate(-12%, 35%) }
-  23% { opacity: .95 }
-  48% { opacity: .76 }
-  80%, 100% { opacity: 0; transform: translate(19%, -90%) }
+  display: block;
+  margin-left: auto;
+  width: 93%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-x) top;
 }
 .motion {
   position: absolute;
@@ -312,8 +301,7 @@ header .bar { gap: 12px }
 .motion svg { margin: auto; width: 18px; display: block }
 .motion:not(.paused) .lucide-play, .motion.paused .lucide-pause { display: none }
 @media (max-width: 760px) {
-  .aura { left: 0; height: clamp(230px,62vw,370px) }
-  .aura canvas:nth-child(n+4) { display: none }
+  .aura canvas { width: 100% }
   .motion { top: calc(var(--header-height) + 12px); bottom: auto }
 }
 @media (prefers-reduced-motion: reduce) {
