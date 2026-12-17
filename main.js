@@ -1,6 +1,8 @@
-import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler } from 'lucide'
+import './examples.js'
+import { setAuraVisible } from './aura.js'
+import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler, Pause, Play } from 'lucide'
 
-createIcons({ attrs: { 'aria-hidden': 'true' }, icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler } })
+createIcons({ attrs: { 'aria-hidden': 'true' }, icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler, Pause, Play } })
 
 const menu = document.querySelector('#menu')
 const nav = document.querySelector('#nav')
@@ -27,6 +29,7 @@ document.addEventListener('keydown', event => {
 
 const header = document.querySelector('header')
 const heroObserver = new IntersectionObserver(([entry]) => {
+  setAuraVisible(entry.isIntersecting)
   header.classList.toggle('over-hero', entry.isIntersecting)
 })
 heroObserver.observe(document.querySelector('.hero'))

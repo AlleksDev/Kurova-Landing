@@ -28,6 +28,10 @@
   <main id="contenido" tabindex="-1">
     <section class="hero">
       <img class="art" src="./kurova.webp" fetchpriority="high" alt="">
+      <div class="aura" aria-hidden="true"></div>
+      <button class="motion" hidden aria-label="Pausar rayos">
+        <i data-lucide="pause"></i><i data-lucide="play"></i>
+      </button>
       <div class="wrap">
         <p class="eyebrow">Bitácora de fuerza</p>
         <h1>Cada serie<br><em>cuenta.</em></h1>
@@ -58,15 +62,33 @@
       </div>
       <figure>
         <figcaption>Ejemplo de progreso</figcaption>
-        <h3>Press de banca con barra</h3>
-        <p>Mejor serie de trabajo con 40 kg</p>
-        <div class="chart" aria-hidden="true">
-          <span style="--reps:7">7</span><span style="--reps:8">8</span><span style="--reps:8">8</span><span style="--reps:10">10</span>
+        <div class="choices" role="group" aria-label="Métrica de progreso">
+          <button aria-pressed="true">Repeticiones</button>
+          <button aria-pressed="false">Peso</button>
+          <button aria-pressed="false">Tiempo</button>
         </div>
-        <p class="sr-only">Repeticiones en las últimas cuatro sesiones, de la más antigua a la más reciente. 7, 8, 8 y 10.</p>
+        <h3 id="exercise">Press de banca con barra</h3>
+        <p id="context">Mejor serie de trabajo con 40 kg</p>
+        <div class="chart" role="group" aria-label="Selecciona una sesión">
+          <button></button><button></button><button></button><button></button>
+        </div>
         <div class="axis" aria-hidden="true"><span>Hace 3 sesiones</span><span>Hoy</span></div>
-        <p class="delta"><i data-lucide="trending-up"></i>2 repeticiones más que la sesión anterior</p>
+        <p class="delta" aria-live="polite"></p>
       </figure>
+    </section>
+    <section class="wrap week" aria-labelledby="week-title">
+      <div class="week-head">
+        <div>
+          <p class="eyebrow">Ejemplo de rutina</p>
+          <h2 id="week-title">¿Cuántos días tienes?</h2>
+        </div>
+        <div class="choices" role="group" aria-label="Días de entrenamiento por semana">
+          <button aria-pressed="true">3 días</button>
+          <button aria-pressed="false">4 días</button>
+          <button aria-pressed="false">5 días</button>
+        </div>
+      </div>
+      <ul class="calendar" aria-live="polite" aria-atomic="true"></ul>
     </section>
     <section class="wrap tools" aria-labelledby="tools-title">
       <h2 id="tools-title">Dentro y fuera <em>del gimnasio.</em></h2>
