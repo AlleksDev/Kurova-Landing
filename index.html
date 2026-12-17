@@ -16,10 +16,11 @@
       <a class="brand" href="#inicio"><img src="./marca.svg" alt="">KUROVA</a>
       <nav id="nav" aria-label="Principal">
         <a href="#funciones">Funciones</a>
-        <a href="#demo">Cómo funciona</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#valores">Valores</a>
         <a href="#preguntas">Preguntas frecuentes</a>
       </nav>
-      <a class="btn small" href="#demo">Probar demo <i data-lucide="arrow-up-right"></i></a>
+      <a class="btn small" href="#kurova">Conoce Kurova <i data-lucide="arrow-up-right"></i></a>
       <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i></button>
     </div>
   </header>
@@ -31,56 +32,68 @@
         <h1>Cada serie<br><em>cuenta.</em></h1>
         <p class="intro">Registra tus series, ajusta tu rutina y sigue tu progreso en el gimnasio, incluso sin conexión.</p>
         <div class="actions">
-          <a class="btn" href="#demo">Probar Kurova <i data-lucide="arrow-right"></i></a>
-          <a class="secondary" href="#funciones"><i data-lucide="circle-chevron-down"></i> Ver funciones</a>
+          <a class="btn" href="#funciones">Ver funciones <i data-lucide="arrow-right"></i></a>
+          <a class="secondary" href="#ventajas"><i data-lucide="circle-chevron-down"></i> Ventajas</a>
         </div>
       </div>
     </section>
-    <section id="funciones" aria-label="Funciones">
+    <section id="ventajas" aria-label="Ventajas de Kurova">
       <div class="wrap benefits">
-        <article><i data-lucide="zap"></i><div><h3>Registro rápido</h3><p>Repite tu última serie con un toque y activa el descanso.</p></div></article>
-        <article><i data-lucide="arrow-left-right"></i><div><h3>Rutinas flexibles</h3><p>¿Máquina ocupada? Cambia de ejercicio sin perder tus series.</p></div></article>
-        <article><i data-lucide="chart-no-axes-combined"></i><div><h3>Progreso real</h3><p>Compara peso y repeticiones con tu última sesión en el mismo equipo.</p></div></article>
+        <article><i data-lucide="zap"></i><div><h2>Registro en un toque</h2><p>¿Mismo peso y repeticiones? Confirma la serie y el descanso empieza en automático.</p></div></article>
+        <article><i data-lucide="arrow-left-right"></i><div><h2>Flexibilidad en hora pico</h2><p>Si la máquina está ocupada, elige una alternativa para hoy y conserva tu rutina original.</p></div></article>
+        <article><i data-lucide="wifi-off"></i><div><h2>Sin conexión</h2><p>Consulta tu historial y guarda cada serie en tu teléfono, incluso en el sótano del gimnasio.</p></div></article>
       </div>
     </section>
-    <section class="wrap split" id="demo">
+    <section class="wrap split" id="funciones">
       <div>
-        <p class="eyebrow">Cómo funciona</p>
-        <h2>Prueba una <em>serie.</em></h2>
-        <p>Elige un ejercicio, ajusta el peso y registra las repeticiones. El descanso empieza al guardar.</p>
-        <p class="hint">Demo con datos de ejemplo. Al recargar la página se reinicia tu sesión.</p>
+        <p class="eyebrow">Funciones</p>
+        <h2>Tu rutina,<br><em>paso a paso.</em></h2>
+        <ol class="steps">
+          <li><h3>Elige cómo empezar</h3><p>Usa una rutina inicial con indicaciones por ejercicio, crea la tuya o abre una sesión libre para anotar sobre la marcha.</p></li>
+          <li><h3>Registra lo que hiciste</h3><p>Anota el peso en kilos o libras, marca las series de calentamiento y ajusta el descanso. Si cambias de ejercicio, cada variante conserva sus propias cargas.</p></li>
+          <li><h3>Vuelve con una referencia</h3><p>Consulta tu última sesión al abrir el ejercicio. Si el peso y las repeticiones se mantienen durante varias sesiones comparables, Kurova te lo señala.</p></li>
+        </ol>
       </div>
-      <form class="logger">
-        <label>Ejercicio
-          <select id="exercise">
-            <option>Press de banca con barra</option>
-            <option>Press con mancuernas</option>
-            <option>Press de pecho en máquina</option>
-          </select>
-        </label>
-        <p id="previous"></p>
-        <div class="fields">
-          <label><span id="unit">Peso (kg)</span>
-            <input type="number" id="weight" min="0" max="999" step="0.01" inputmode="decimal" required>
-          </label>
-          <label>Repeticiones
-            <input type="number" id="reps" min="1" max="999" inputmode="numeric" required>
-          </label>
+      <figure>
+        <figcaption>Ejemplo de progreso</figcaption>
+        <h3>Press de banca con barra</h3>
+        <p>Mejor serie de trabajo con 40 kg</p>
+        <div class="chart" aria-hidden="true">
+          <span style="--reps:7">7</span><span style="--reps:8">8</span><span style="--reps:8">8</span><span style="--reps:10">10</span>
         </div>
-        <button class="btn">Registrar serie</button>
-        <div class="result">
-          <output id="record">Sin series registradas</output>
-          <button id="undo" type="button" hidden>Deshacer</button>
+        <p class="sr-only">Repeticiones en las últimas cuatro sesiones, de la más antigua a la más reciente. 7, 8, 8 y 10.</p>
+        <div class="axis" aria-hidden="true"><span>Hace 3 sesiones</span><span>Hoy</span></div>
+        <p class="delta"><i data-lucide="trending-up"></i>2 repeticiones más que la sesión anterior</p>
+      </figure>
+    </section>
+    <section id="kurova" class="story">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Hecha en México</p>
+          <h2>¿Por qué<br><em>Kurova?</em></h2>
         </div>
-        <div id="timer" role="timer"></div>
-      </form>
+        <div>
+          <p>¿Cuánto cargué la última vez? Esa pregunta entre series dio forma a Kurova, una bitácora de fuerza en español para Android y iPhone.</p>
+          <p>La estamos creando para que encuentres esa respuesta al llegar a la banca. Si apenas empiezas, tendrás indicaciones a la mano. Cuando quieras afinar tu entrenamiento, podrás añadir notas y registrar cuántas repeticiones sentías que aún podías hacer.</p>
+        </div>
+      </div>
+    </section>
+    <section id="valores" class="wrap values">
+      <h2>Nuestros <em>valores.</em></h2>
+      <div class="benefits">
+        <article><i data-lucide="eye"></i><div><h3>Claridad</h3><p>El peso y las repeticiones van primero. Tú eliges cuándo ver más detalles sobre tu esfuerzo.</p></div></article>
+        <article><i data-lucide="heart"></i><div><h3>Constancia sin presión</h3><p>Si te tomas una pausa, tu historial te espera. Al volver, puedes retomar la última rutina a tu ritmo.</p></div></article>
+        <article><i data-lucide="lock-keyhole"></i><div><h3>Privacidad</h3><p>Tu bitácora empieza en tu teléfono. Tú decides si quieres activar el respaldo en la nube o exportar tus datos.</p></div></article>
+      </div>
     </section>
     <section id="preguntas" class="wrap split">
       <h2>Preguntas<br><em>frecuentes.</em></h2>
       <div>
-        <details><summary>¿Cuándo podré descargar Kurova?</summary>La app para Android y iPhone está en desarrollo. Mientras tanto, puedes <a href="#demo">probar el registro de series aquí</a>.</details>
+        <details><summary>¿Cuándo podré descargar Kurova?</summary>La app para Android y iPhone está en desarrollo. Anunciaremos la fecha de lanzamiento cuando esté confirmada.</details>
         <details><summary>¿Puedo empezar si nunca he entrenado?</summary>Sí. Podrás elegir una rutina inicial según el equipo disponible y consultar indicaciones en cada ejercicio. Si ya tienes un plan, podrás crear tu propia rutina.</details>
         <details><summary>¿Necesitaré internet o una cuenta?</summary>Podrás registrar entrenamientos y consultar tu historial sin señal desde la primera sesión. La cuenta será opcional para respaldar tus datos al conectarte.</details>
+        <details><summary>¿Qué pasa si cambio de ejercicio a mitad de la sesión?</summary>Las series que ya hiciste se quedan en el ejercicio original. Si pasas de barra a mancuernas, verás tu última carga por mancuerna para continuar.</details>
+        <details><summary>¿Cómo podré llevarme mi historial?</summary>Podrás descargar un archivo CSV con fechas, ejercicios, cargas y repeticiones para abrirlo en una hoja de cálculo o compartirlo con tu entrenador.</details>
         <details><summary>¿Qué incluirá la versión gratuita?</summary>El registro de series, las rutinas, los cambios de ejercicio, el historial completo y la exportación de tus datos en CSV.</details>
       </div>
     </section>

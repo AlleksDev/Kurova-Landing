@@ -1,7 +1,6 @@
-import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, ChartNoAxesCombined } from 'lucide'
-import './demo.js'
+import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole } from 'lucide'
 
-createIcons({ icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, ChartNoAxesCombined } })
+createIcons({ icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole } })
 
 const menu = document.querySelector('#menu')
 const nav = document.querySelector('#nav')
