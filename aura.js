@@ -2,6 +2,15 @@ import { createWind } from './wind.js'
 
 const art = document.querySelector('img.art')
 let wind
+let artReady = false
+
+// El tamaño se conoce antes de que WebGL pueda leer los píxeles.
+art.decode().then(() => {
+  artReady = true
+}).catch(() => {
+  // Si falla la decodificación, mantener la portada HTML y los rayos.
+})
+
 const aura = document.querySelector('.aura')
 const toggle = document.querySelector('.motion')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -167,7 +176,7 @@ function drawSparks(ctx, tip, progress) {
 }
 
 function paint() {
-  if (wind === undefined && art.naturalWidth) wind = createWind(art, background, mobile)
+  if (wind === undefined && artReady) wind = createWind(art, background, mobile)
   wind?.(elapsed)
   ctx.clearRect(0, 0, width, height)
   for (const track of tracks) {

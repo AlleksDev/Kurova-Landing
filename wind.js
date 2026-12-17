@@ -114,6 +114,8 @@ export function createWind(image, background, mobile) {
 
   upload('art', 0, image)
   upload('mask', 1, windMask(image, background))
+  // Una textura incompleta produciría un lienzo opaco sobre la portada.
+  if (gl.getError() !== gl.NO_ERROR) return null
   const time = gl.getUniformLocation(program, 'time')
   canvas.addEventListener('webglcontextlost', () => canvas.remove())
   image.after(canvas)

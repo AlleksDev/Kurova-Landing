@@ -66,6 +66,7 @@ nav { gap: 40px; color: #c5ccdb; font-weight: 600; font-size: 14px }
   z-index: -2;
 }
 .art { top: var(--header-height); object-fit: cover; object-position: var(--art-x) top }
+img.art { background: url('./kurova-preview.webp?inline') var(--art-x) top / cover no-repeat }
 .hero::after {
   content: '';
   bottom: calc(100% - var(--header-height));
