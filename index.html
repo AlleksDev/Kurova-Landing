@@ -11,26 +11,28 @@
   <script type="module" src="./main.js"></script>
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
   <header id="inicio">
     <div class="wrap bar">
       <a class="brand" href="#inicio"><img src="./marca.svg" alt="">KUROVA</a>
+      <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i></button>
       <nav id="nav" aria-label="Principal">
-        <a href="#funciones">Funciones</a>
         <a href="#ventajas">Ventajas</a>
+        <a href="#funciones">Funciones</a>
         <a href="#valores">Valores</a>
         <a href="#preguntas">Preguntas frecuentes</a>
       </nav>
       <a class="btn small" href="#kurova">Conoce Kurova <i data-lucide="arrow-up-right"></i></a>
-      <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i></button>
     </div>
   </header>
-  <main>
+  <main id="contenido" tabindex="-1">
     <section class="hero">
       <img class="art" src="./kurova.webp" fetchpriority="high" alt="">
       <div class="wrap">
-        <p class="eyebrow">Bitácora de entrenamiento</p>
+        <p class="eyebrow">Bitácora de fuerza</p>
         <h1>Cada serie<br><em>cuenta.</em></h1>
         <p class="intro">Registra tus series, ajusta tu rutina y sigue tu progreso en el gimnasio, incluso sin conexión.</p>
+        <p class="platforms">Próximamente en Android y iPhone</p>
         <div class="actions">
           <a class="btn" href="#funciones">Ver funciones <i data-lucide="arrow-right"></i></a>
           <a class="secondary" href="#ventajas"><i data-lucide="circle-chevron-down"></i> Ventajas</a>
