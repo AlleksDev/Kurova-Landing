@@ -1,6 +1,6 @@
-import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole } from 'lucide'
+import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler } from 'lucide'
 
-createIcons({ attrs: { 'aria-hidden': 'true' }, icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole } })
+createIcons({ attrs: { 'aria-hidden': 'true' }, icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, WifiOff, TrendingUp, Eye, Heart, LockKeyhole, MapPin, Timer, Ruler } })
 
 const menu = document.querySelector('#menu')
 const nav = document.querySelector('#nav')

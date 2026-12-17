@@ -37,7 +37,7 @@ nav a:hover, .secondary:hover, summary:hover, footer a:hover { color: #6897ff }
 .hero:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#020408 0%,#020408ee 21%,#020408aa 35%,transparent 58%),linear-gradient(transparent 80%,#040609aa); z-index: -1 }
 .eyebrow { font-size: 13px; color: #6494ff; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; gap: 14px }
 .eyebrow:before { content: ''; background: #336aff; width: 37px; height: 3px; transform: skew(-28deg) }
-h1,.split h2,.values > h2 { font: italic 800 clamp(92px,9.2vw,165px)/.87 Barlow,sans-serif; text-transform: uppercase; letter-spacing: -.025em; margin: 24px 0 30px -.025em }
+h1,.split h2,:is(.values, .tools) > h2 { font: italic 800 clamp(92px,9.2vw,165px)/.87 Barlow,sans-serif; text-transform: uppercase; letter-spacing: -.025em; margin: 24px 0 30px -.025em }
 em { color: #477eff }
 .intro, .split p:not(.eyebrow) { font-size: clamp(17px,1.32vw,21px); line-height: 1.6; max-width: 24em; color: #c4cbd9; font-weight: 500 }
 .actions { margin-top: 34px; gap: 32px }
@@ -51,7 +51,7 @@ article svg { color: #417cff; width: 35px; height: 35px; flex-shrink: 0; stroke-
 article p, footer { color: #a6b0c3; font-size: 1rem; line-height: 1.65 }
 article h2, h3 { font-size: 20px; margin-bottom: 7px }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 100px; gap: 6%; border-bottom: 1px solid #202835 }
-.split h2,.values > h2 { font-size: clamp(50px,5.5vw,90px) }
+.split h2,:is(.values, .tools) > h2 { font-size: clamp(50px,5.5vw,90px) }
 .steps { list-style: none; padding: 0; margin: 36px 0 0 }
 .steps li { border-left: 3px solid #316aff; padding-left: 20px; margin-top: 24px }
 .split .steps p:not(.eyebrow) { font-size: 1rem; max-width: 47ch }
@@ -68,7 +68,7 @@ figure h3 { font-size: 1.5rem }
 .story { background: linear-gradient(120deg,#0b1d45,#080d18 65%) }
 .story p + p { margin-top: 20px }
 .story .split p:not(.eyebrow) { max-width: 48ch }
-.values { padding-block: 60px 32px; border-bottom: 1px solid #202835 }
+.values, .tools { padding-block: 60px 32px; border-bottom: 1px solid #202835 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 details { color: #bec7da; line-height: 1.7; padding-block: 21px; border-bottom: 1px solid #232b39 }
 summary { color: white; font-weight: 700; display: flex; justify-content: space-between; gap: 15px }
@@ -132,8 +132,8 @@ header .bar { gap: 12px }
   .small { padding-inline: 10px }
   nav.open { gap: 6px; padding: 12px 22px }
   .split > *, .wrap { min-width: 0 }
-  .values { padding-block: 20px 0 }
-  .values h2 { margin-bottom: 0 }
+  .values, .tools { padding-block: 20px 0 }
+  :is(.values, .tools) > h2 { margin-bottom: 0 }
   .hero .eyebrow { text-shadow: 0 1px 4px black; color: #91b7ff }
   footer.bar { height: auto; flex-wrap: wrap; padding-block: 14px; font-size: .875rem }
 }
