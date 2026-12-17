@@ -50,6 +50,30 @@
         <p>Elige un ejercicio, ajusta el peso y registra las repeticiones. El descanso empieza al guardar.</p>
         <p class="hint">Demo con datos de ejemplo. Al recargar la página se reinicia tu sesión.</p>
       </div>
+      <form class="logger">
+        <label>Ejercicio
+          <select id="exercise">
+            <option>Press de banca con barra</option>
+            <option>Press con mancuernas</option>
+            <option>Press de pecho en máquina</option>
+          </select>
+        </label>
+        <p id="previous"></p>
+        <div class="fields">
+          <label><span id="unit">Peso (kg)</span>
+            <input type="number" id="weight" min="0" max="999" step="0.01" inputmode="decimal" required>
+          </label>
+          <label>Repeticiones
+            <input type="number" id="reps" min="1" max="999" inputmode="numeric" required>
+          </label>
+        </div>
+        <button class="btn">Registrar serie</button>
+        <div class="result">
+          <output id="record">Sin series registradas</output>
+          <button id="undo" type="button" hidden>Deshacer</button>
+        </div>
+        <div id="timer" role="timer"></div>
+      </form>
     </section>
     <section id="preguntas" class="wrap split">
       <h2>Preguntas<br><em>frecuentes.</em></h2>

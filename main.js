@@ -1,4 +1,5 @@
 import { createIcons, Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, ChartNoAxesCombined } from 'lucide'
+import './demo.js'
 
 createIcons({ icons: { Menu, ArrowUpRight, ArrowRight, CircleChevronDown, Zap, ArrowLeftRight, ChartNoAxesCombined } })
 

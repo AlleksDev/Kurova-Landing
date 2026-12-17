@@ -52,6 +52,36 @@ h3 { font-size: 20px; margin-bottom: 7px }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 100px; gap: 6%; border-bottom: 1px solid #202835 }
 h2 { font-size: clamp(50px,5.5vw,90px) }
 .split p.hint:not(.eyebrow) { font-size: 14px; color: #929eb6; margin-top: 20px }
+.logger {
+  background: linear-gradient(145deg,#101c33,#080c14 80%);
+  border: 1px solid #253958;
+  padding: clamp(18px,3vw,36px);
+  border-radius: 20px;
+  color: #b8c8e2;
+  font-size: 14px;
+  width: min(100%,480px);
+  justify-self: center;
+}
+.logger select, .logger input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background: #050913;
+  border: 1px solid #344260;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+.logger input { font-size: 22px }
+.logger .btn { width: 100%; font-size: 16px }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-block: 22px }
+.logger label, .split > * { min-width: 0 }
+.logger #previous { font-size: 14px; margin-top: 10px }
+.result { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px }
+#undo { color: #85aaff; background: transparent; border: none; padding: 0 }
+#timer { min-height: 22px; margin-top: 6px; font-variant-numeric: tabular-nums }
 details { color: #bec7da; line-height: 1.7; padding-block: 21px; border-bottom: 1px solid #232b39 }
 details a { text-decoration: underline }
 summary { color: white; font-weight: 700; display: flex; justify-content: space-between; gap: 15px }
