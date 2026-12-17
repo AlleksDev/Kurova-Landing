@@ -6,8 +6,65 @@
   <meta name="theme-color" content="#04060b">
   <meta name="description" content="Registra series, cambia ejercicios y compara tus cargas con Kurova, la bitácora de fuerza hecha en México que funciona sin conexión.">
   <title>Kurova — Bitácora de fuerza</title>
+  <link rel="icon" href="./marca.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
 </head>
 <body>
-  <main></main>
+  <header id="inicio">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="./marca.svg" alt="">KUROVA</a>
+      <nav id="nav" aria-label="Principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#demo">Cómo funciona</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+      <a class="btn small" href="#demo">Probar demo <i data-lucide="arrow-up-right"></i></a>
+      <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="art" src="./kurova.webp" fetchpriority="high" alt="">
+      <div class="wrap">
+        <p class="eyebrow">Bitácora de entrenamiento</p>
+        <h1>Cada serie<br><em>cuenta.</em></h1>
+        <p class="intro">Registra tus series, ajusta tu rutina y sigue tu progreso en el gimnasio, incluso sin conexión.</p>
+        <div class="actions">
+          <a class="btn" href="#demo">Probar Kurova <i data-lucide="arrow-right"></i></a>
+          <a class="secondary" href="#funciones"><i data-lucide="circle-chevron-down"></i> Ver funciones</a>
+        </div>
+      </div>
+    </section>
+    <section id="funciones" aria-label="Funciones">
+      <div class="wrap benefits">
+        <article><i data-lucide="zap"></i><div><h3>Registro rápido</h3><p>Repite tu última serie con un toque y activa el descanso.</p></div></article>
+        <article><i data-lucide="arrow-left-right"></i><div><h3>Rutinas flexibles</h3><p>¿Máquina ocupada? Cambia de ejercicio sin perder tus series.</p></div></article>
+        <article><i data-lucide="chart-no-axes-combined"></i><div><h3>Progreso real</h3><p>Compara peso y repeticiones con tu última sesión en el mismo equipo.</p></div></article>
+      </div>
+    </section>
+    <section class="wrap split" id="demo">
+      <div>
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Prueba una <em>serie.</em></h2>
+        <p>Elige un ejercicio, ajusta el peso y registra las repeticiones. El descanso empieza al guardar.</p>
+        <p class="hint">Demo con datos de ejemplo. Al recargar la página se reinicia tu sesión.</p>
+      </div>
+    </section>
+    <section id="preguntas" class="wrap split">
+      <h2>Preguntas<br><em>frecuentes.</em></h2>
+      <div>
+        <details><summary>¿Cuándo podré descargar Kurova?</summary>La app para Android y iPhone está en desarrollo. Mientras tanto, puedes <a href="#demo">probar el registro de series aquí</a>.</details>
+        <details><summary>¿Puedo empezar si nunca he entrenado?</summary>Sí. Podrás elegir una rutina inicial según el equipo disponible y consultar indicaciones en cada ejercicio. Si ya tienes un plan, podrás crear tu propia rutina.</details>
+        <details><summary>¿Necesitaré internet o una cuenta?</summary>Podrás registrar entrenamientos y consultar tu historial sin señal desde la primera sesión. La cuenta será opcional para respaldar tus datos al conectarte.</details>
+        <details><summary>¿Qué incluirá la versión gratuita?</summary>El registro de series, las rutinas, los cambios de ejercicio, el historial completo y la exportación de tus datos en CSV.</details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <a class="brand" href="#inicio"><img src="./marca.svg" alt="">KUROVA</a>
+    <span>Hecho en México</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>
