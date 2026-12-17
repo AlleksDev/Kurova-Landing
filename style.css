@@ -88,7 +88,7 @@ article p, footer { color: #a6b0c3; font-size: 1rem; line-height: 1.65 }
 article h2, h3 { font-size: 20px; margin-bottom: 7px }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: var(--section-space); gap: 6%; border-bottom: 1px solid #202835 }
 .split h2,:is(.values, .tools, .faq) > h2 { font-size: clamp(50px,5.5vw,90px) }
-.steps { list-style: none; padding: 0; margin: 28px 0 0 }
+.steps { list-style: none; padding: 0; margin: 32px 0 0 }
 .steps li { border-left: 3px solid #316aff; padding-left: 20px; margin-top: 24px }
 .split .steps p { font-size: 1rem; max-width: 47ch }
 figure { margin: 0; padding: clamp(20px,3vw,44px); background: linear-gradient(145deg,#0f1b33,#070a12); border: 1px solid #263451; border-radius: 20px }
@@ -127,7 +127,7 @@ figure .choices { margin-bottom: 20px }
 .week { padding-block: var(--section-space); border-bottom: 1px solid #202835 }
 .week-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px }
 .week h2 { font: italic 800 clamp(36px,4vw,68px)/1 Barlow,sans-serif; margin: 0; text-transform: uppercase }
-.week > p { color: #bcc8dd; margin-top: 14px; line-height: 1.6 }
+.week > p { color: #bcc8dd; margin-top: 32px; line-height: 1.6 }
 .week .choices { width: min(100%, 310px) }
 .calendar { padding: 0; list-style: none; margin: 24px 0 0; display: grid; grid-template-columns: repeat(7,1fr); gap: 8px }
 .calendar li { padding: 22px 12px; color: #b5bed1; background: #090e17; border-top: 3px solid #293345; font-weight: 700 }
@@ -151,7 +151,7 @@ figure .choices { margin-bottom: 20px }
 .story .split p { max-width: 48ch }
 .values, .tools, .faq { padding-block: var(--section-space); border-bottom: 1px solid #202835 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.values .benefits, .tools .benefits { padding-block: 8px 0 }
+.values .benefits, .tools .benefits { padding-block: 48px 0 }
 .story h2 { margin-bottom: 0 }
 .faq { max-width: 980px }
 .faq h2 { line-height: 1 }
