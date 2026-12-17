@@ -305,5 +305,5 @@ header .bar { gap: 12px }
   .motion { top: calc(var(--header-height) + 12px); bottom: auto }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aura, .motion { display: none }
+  .aura, .motion, .wind { display: none }
 }

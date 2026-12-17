@@ -1,3 +1,7 @@
+import { createWind } from './wind.js'
+
+const art = document.querySelector('img.art')
+let wind
 const aura = document.querySelector('.aura')
 const toggle = document.querySelector('.motion')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -163,6 +167,8 @@ function drawSparks(ctx, tip, progress) {
 }
 
 function paint() {
+  if (wind === undefined && art.naturalWidth) wind = createWind(art, background, mobile)
+  wind?.(elapsed)
   ctx.clearRect(0, 0, width, height)
   for (const track of tracks) {
     const cycle = elapsed / track.period + track.offset
@@ -222,7 +228,7 @@ export function setAuraVisible(value) {
 toggle.addEventListener('click', () => {
   paused = !paused
   toggle.classList.toggle('paused', paused)
-  toggle.setAttribute('aria-label', paused ? 'Reanudar rayos' : 'Pausar rayos')
+  toggle.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación')
   updateAura()
 })
 document.addEventListener('visibilitychange', updateAura)

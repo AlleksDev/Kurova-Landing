@@ -28,6 +28,7 @@ Publica el contenido completo de `dist/` en un alojamiento estático con HTTPS. 
 | --- | --- |
 | `index.html` | Texto comercial, navegación por anclas, gráfico con alternativa textual y preguntas frecuentes |
 | `style.css` | Manrope y Barlow Condensed locales, cabecera fija, foco, contraste y adaptación móvil |
+| `wind.js` | Viento del cabello y aura ascendente con WebGL 2. Si el navegador carece de soporte, se conserva la ilustración original |
 | `aura.js` | Rayos de la portada, pausa y preferencia de movimiento reducido |
 | `examples.js` | Comparación de sesiones y distribución semanal con datos ilustrativos |
 | `main.js` | Iconos Lucide y menú accesible con cierre por Escape |
