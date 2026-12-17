@@ -2,14 +2,19 @@ import { createWind } from './wind.js'
 
 const art = document.querySelector('img.art')
 let wind
-let artReady = false
+let decodedSource
 
 // El tamaño se conoce antes de que WebGL pueda leer los píxeles.
-art.decode().then(() => {
-  artReady = true
-}).catch(() => {
-  // Si falla la decodificación, mantener la portada HTML y los rayos.
-})
+function decodeArt() {
+  const source = art.currentSrc
+  art.decode().then(() => {
+    decodedSource = source
+  }).catch(() => {
+    // Si falla la decodificación, mantener la portada HTML y los rayos.
+  })
+}
+art.addEventListener('load', decodeArt)
+if (art.complete && art.currentSrc) decodeArt()
 
 const aura = document.querySelector('.aura')
 const toggle = document.querySelector('.motion')
@@ -176,8 +181,10 @@ function drawSparks(ctx, tip, progress) {
 }
 
 function paint() {
-  if (wind === undefined && artReady) wind = createWind(art, background, mobile)
-  wind?.(elapsed)
+  if (art.complete && decodedSource === art.currentSrc) {
+    if (wind === undefined) wind = createWind(art, background, mobile, width, height)
+    wind?.(elapsed)
+  }
   ctx.clearRect(0, 0, width, height)
   for (const track of tracks) {
     const cycle = elapsed / track.period + track.offset

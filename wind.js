@@ -1,13 +1,13 @@
 // Rojo para el fondo, verde para las puntas del cabello.
 // Preparar una sola vez la máscara en coordenadas de la ilustración.
-function windMask(image, background) {
+function windMask(width, height, background) {
   const mask = document.createElement('canvas')
-  mask.width = image.naturalWidth / 2
-  mask.height = Math.ceil(image.naturalHeight / 2)
+  mask.width = width / 2
+  mask.height = Math.ceil(height / 2)
   const ctx = mask.getContext('2d')
   ctx.scale(.5, .5)
   ctx.fillStyle = 'black'
-  ctx.fillRect(0, 0, image.naturalWidth, image.naturalHeight)
+  ctx.fillRect(0, 0, width, height)
   ctx.fillStyle = 'red'
   ctx.fill(background, 'evenodd')
   // Transición gradual entre la tinta en movimiento y la silueta fija.
@@ -48,9 +48,9 @@ out vec4 color;
 uniform sampler2D art;
 uniform sampler2D mask;
 uniform float time;
+uniform vec2 size;
 
 void main() {
-  vec2 size = vec2(textureSize(art, 0));
   vec2 p = uv * size;
   vec2 zones = texture(mask, uv).rg;
   vec2 offset = vec2(0.0);
@@ -81,7 +81,7 @@ void main() {
   color = vec4(ink + vec3(.06, .24, .42) * blue * light, 1.0);
 }`
 
-export function createWind(image, background, mobile) {
+export function createWind(image, background, mobile, artWidth, artHeight) {
   const canvas = document.createElement('canvas')
   canvas.className = 'art wind'
   canvas.setAttribute('aria-hidden', 'true')
@@ -102,9 +102,11 @@ export function createWind(image, background, mobile) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
 
+  const textures = [gl.createTexture(), gl.createTexture()]
+
   function upload(name, unit, source) {
     gl.activeTexture(gl.TEXTURE0 + unit)
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+    gl.bindTexture(gl.TEXTURE_2D, textures[unit])
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
@@ -112,20 +114,30 @@ export function createWind(image, background, mobile) {
     gl.uniform1i(gl.getUniformLocation(program, name), unit)
   }
 
+  let source = image.currentSrc
   upload('art', 0, image)
-  upload('mask', 1, windMask(image, background))
+  upload('mask', 1, windMask(artWidth, artHeight, background))
+  gl.uniform2f(gl.getUniformLocation(program, 'size'), artWidth, artHeight)
   // Una textura incompleta produciría un lienzo opaco sobre la portada.
   if (gl.getError() !== gl.NO_ERROR) return null
   const time = gl.getUniformLocation(program, 'time')
   canvas.addEventListener('webglcontextlost', () => canvas.remove())
-  image.after(canvas)
+  image.closest('picture').after(canvas)
 
   return seconds => {
     if (!canvas.isConnected) return
-    const width = mobile.matches ? 1080 : image.naturalWidth
+    if (image.currentSrc !== source) {
+      upload('art', 0, image)
+      source = image.currentSrc
+      if (gl.getError() !== gl.NO_ERROR) {
+        canvas.remove()
+        return
+      }
+    }
+    const width = mobile.matches ? Math.min(1080, image.naturalWidth) : image.naturalWidth
     if (canvas.width !== width) {
       canvas.width = width
-      canvas.height = Math.round(width * image.naturalHeight / image.naturalWidth)
+      canvas.height = Math.round(width * artHeight / artWidth)
       gl.viewport(0, 0, width, canvas.height)
     }
     gl.uniform1f(time, seconds)

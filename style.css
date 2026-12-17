@@ -65,6 +65,7 @@ nav { gap: 40px; color: #c5ccdb; font-weight: 600; font-size: 14px }
   height: var(--art-height);
   z-index: -2;
 }
+.hero picture { display: contents }
 .art { top: var(--header-height); object-fit: cover; object-position: var(--art-x) top }
 img.art { background: url('./kurova-preview.webp?inline') var(--art-x) top / cover no-repeat }
 .hero::after {
@@ -190,6 +191,7 @@ footer img { max-width: 30px }
     padding: calc(var(--header-height) + clamp(230px,62vw,370px)) 0 42px;
   }
   .art, .hero::after { width: 100% }
+  .hero::after { background-image: url('./kurova-mobile.webp') }
   .hero:before { background: linear-gradient(180deg,transparent 24%,#020408e0 41%,#020408 62%),linear-gradient(90deg,#02040899,transparent 70%) }
   h1 { font-size: min(18.7vw,102px); margin-bottom: 20px }
   .intro { font-size: 16px; max-width: 27em }
