@@ -2,6 +2,7 @@ import { createWind } from './wind.js'
 
 const art = document.querySelector('img.art')
 let wind
+let windStart = 0
 let decodedSource
 
 // El tamaño se conoce antes de que WebGL pueda leer los píxeles.
@@ -112,7 +113,7 @@ function drawArc(ctx, nodes, progress, size, darkCore) {
   }
 
   // Contorno cobalto, filo luminoso y tinta de espesor variable.
-  ctx.globalAlpha = Math.min(1, power * 1.6)
+  ctx.globalAlpha *= Math.min(1, power * 1.6)
   const radius = size * (.35 + power * .85)
   const ribbon = new Path2D()
   for (let side = 1; side >= -1; side -= 2) {
@@ -154,6 +155,7 @@ function resize() {
 
 // Las chispas salen de la punta al completarse cada rama.
 function drawSparks(ctx, tip, progress) {
+  const intensity = ctx.globalAlpha
   const count = mobile.matches ? 2 : 4
   for (let i = 0; i < count; i++) {
     const age = (progress - .61 - i * .035) / .28
@@ -167,7 +169,7 @@ function drawSparks(ctx, tip, progress) {
     const y = tip.py + dy * travel - 15 * age
     const length = 11 - 7 * age
 
-    ctx.globalAlpha = Math.sin(age * Math.PI)
+    ctx.globalAlpha = intensity * Math.sin(age * Math.PI)
     ctx.beginPath()
     ctx.moveTo(x, y)
     ctx.lineTo(x + dx * length, y + dy * length)
@@ -182,10 +184,17 @@ function drawSparks(ctx, tip, progress) {
 
 function paint() {
   if (art.complete && decodedSource === art.currentSrc) {
-    if (wind === undefined) wind = createWind(art, background, mobile, width, height)
-    wind?.(elapsed)
+    if (wind === undefined) {
+      windStart = elapsed
+      wind = createWind(art, background, mobile, width, height)
+    }
+    wind?.(elapsed - windStart)
   }
+  // El reloj se detiene al pausar o salir de pantalla, también durante la entrada.
+  const fade = clamp((elapsed - .3) / 1.05)
   ctx.clearRect(0, 0, width, height)
+  if (!fade) return
+  const intensity = fade * fade * (3 - 2 * fade)
   for (const track of tracks) {
     const cycle = elapsed / track.period + track.offset
     const progress = (cycle % 1) / .73
@@ -195,6 +204,7 @@ function paint() {
       discharge(track)
     }
     ctx.save()
+    ctx.globalAlpha = intensity
     if (track.mask) ctx.clip(track.mask, 'evenodd')
     drawArc(ctx, track.nodes, progress, track.thickness, track.size >= 7)
     for (const { root, nodes } of track.forks) {
