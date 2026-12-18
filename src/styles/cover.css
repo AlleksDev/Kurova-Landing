@@ -1,0 +1,170 @@
+header.over-hero { background: transparent; border-color: transparent }
+header.over-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -20px;
+  z-index: -1;
+  background: linear-gradient(110deg, #02050af0, #060d21c9 62%, #05143688);
+  mask-image: linear-gradient(black 60%, transparent);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.hero {
+  --art-height: calc(100% - var(--header));
+  --art-x: 50%;
+  --cx: 63%;
+  --cy: 43%;
+  --radius: min(15vw, 240px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  margin-top: calc(-1 * var(--header));
+  min-height: calc(var(--header) + clamp(560px,44vw,780px));
+  padding: calc(var(--header) + 64px) 0 64px;
+  background: #020408;
+}
+.scene { position: absolute; inset: 0; isolation: isolate; z-index: -2 }
+.art, .scene::after {
+  position: absolute;
+  right: 0;
+  width: 93%;
+  height: var(--art-height);
+  z-index: -2;
+}
+.hero picture { display: contents }
+.art { top: var(--header); object-fit: cover; object-position: var(--art-x) top }
+img.art { background: url('../assets/kurova-preview.webp?inline') var(--art-x) top / cover no-repeat }
+.scene::after {
+  content: '';
+  bottom: calc(100% - var(--header));
+  transform: scaleY(-1);
+  background: url('../assets/kurova.webp') var(--art-x) top / cover no-repeat;
+}
+.scene:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#020408 0%,#020408ee 21%,#020408aa 35%,transparent 58%),linear-gradient(transparent 80%,#040609aa); z-index: -1 }
+.aura {
+  position: absolute;
+  pointer-events: none;
+  inset: var(--header) 0 auto;
+  height: var(--art-height);
+  z-index: -2;
+}
+.aura canvas {
+  display: block;
+  margin-left: auto;
+  width: 93%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-x) top;
+}
+.motion {
+  position: absolute;
+  right: 3%;
+  bottom: 20px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #020918cc;
+  border: 1px solid #ffffff70;
+}
+.motion:hover { background: #143fa1 }
+.motion svg { margin: auto; width: 18px; display: block }
+.motion:not(.paused) .lucide-play, .motion.paused .lucide-pause { display: none }
+@media (max-width: 760px) {
+  .aura canvas { width: 100% }
+  .motion { top: calc(var(--header) + 12px); bottom: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura, .motion, .wind { display: none }
+}
+h1 { font-size: clamp(5rem,9.2vw,10.3rem); line-height: .87; margin: 0 0 26px -.025em }
+h1 em { color: var(--énfasis) }
+.intro { font-size: clamp(17px,1.32vw,21px); line-height: 1.6; max-width: 24em }
+.platforms { font-size: .94rem; color: #c3d5ff; margin-top: 14px; font-weight: 700 }
+.actions, .secondary { display: flex; align-items: center }
+.actions { margin-top: 34px; gap: 32px; flex-wrap: wrap }
+.secondary { min-height: 44px; font-weight: 700; gap: 10px; font-size: 15px }
+.secondary:hover { color: var(--highlight) }
+@media (max-width: 1050px) {
+  .intro { max-width: 21em }
+  .scene::before { background: linear-gradient(90deg,#020408 4%,#020408ca 46%,transparent 80%) }
+}
+@media (max-width: 760px) {
+  .hero {
+    --art-height: clamp(370px,98vw,540px);
+    --art-x: 76%;
+    --cx: 50%;
+    --cy: calc(var(--header) + clamp(110px,29vw,175px));
+    --radius: clamp(88px,24vw,142px);
+    min-height: 0;
+    padding: calc(var(--header) + clamp(230px,62vw,370px)) 0 42px;
+  }
+  .art, .scene::after { width: 100% }
+  .scene::after { background-image: url('../assets/kurova-mobile.webp') }
+  .scene::before { background: linear-gradient(180deg,transparent 24%,#020408e0 41%,#020408 62%),linear-gradient(90deg,#02040899,transparent 70%) }
+  h1 { font-size: min(18.7vw,102px); margin-bottom: 20px }
+  .intro { font-size: 16px; max-width: 27em }
+  .actions { margin-top: 24px; gap: 16px }
+  .actions a { font-size: 14px; gap: 7px }
+  .actions .btn { min-height: 50px; padding: 0 16px }
+}
+
+/* Una sola medida gobierna el recorte y los tres anillos de Agarre. */
+@property --opening {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+.seal { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.revealed) { animation: reveal 1.65s both }
+  .hero:not(.revealed) .scene {
+    clip-path: circle(var(--opening) at var(--cx) var(--cy));
+  }
+  .hero:not(.revealed) .seal {
+    --stroke: clamp(3px, .42vw, 8px);
+    position: absolute;
+    display: block;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--cx) var(--cy),
+      transparent max(0px, var(--opening) - 1px),
+      var(--kurova) var(--opening) calc(var(--opening) + var(--stroke)),
+      transparent calc(var(--opening) + var(--stroke)) calc(var(--opening) + 1.6 * var(--stroke)),
+      var(--kurova) calc(var(--opening) + 1.6 * var(--stroke)) calc(var(--opening) + 2.6 * var(--stroke)),
+      transparent calc(var(--opening) + 2.6 * var(--stroke)) calc(var(--opening) + 3.2 * var(--stroke)),
+      var(--kurova) calc(var(--opening) + 3.2 * var(--stroke)) calc(var(--opening) + 4.8 * var(--stroke)),
+      transparent calc(var(--opening) + 4.8 * var(--stroke)));
+  }
+  .seal::before, .seal::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--cx) + .88 * var(--opening));
+    top: var(--cy);
+    width: calc(var(--stroke) * 8);
+    height: calc(2.3 * var(--radius));
+    background: repeating-linear-gradient(90deg, var(--kurova) 0 22%, transparent 22% 39%);
+    transform: translate(-50%, -50%) skewX(-21deg);
+    animation: sweep 1.65s both;
+  }
+  .seal::after {
+    left: calc(var(--cx) - .95 * var(--opening));
+    top: calc(var(--cy) + .45 * var(--radius));
+    width: calc(var(--stroke) * 5);
+    height: calc(.58 * var(--radius));
+    filter: brightness(4) grayscale(1);
+  }
+}
+@keyframes sweep {
+  0%, 12% { opacity: 0; translate: 100% -25% }
+  32%, 48% { opacity: 1; translate: 0 0 }
+  72%, 100% { opacity: 0; translate: -100% 25% }
+}
+@keyframes reveal {
+  0% { --opening: 0px }
+  31%, 47% { --opening: var(--radius); animation-timing-function: cubic-bezier(.55,0,.25,1) }
+  100% { --opening: max(100vw, 1000px) }
+}

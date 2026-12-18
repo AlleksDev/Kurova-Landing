@@ -24,16 +24,21 @@ Publica el contenido completo de `dist/` en un alojamiento estático con HTTPS. 
 
 ## Mantenimiento
 
-| Archivo | Responsabilidad |
-| --- | --- |
-| `index.html` | Texto comercial, navegación por anclas, gráfico con alternativa textual y preguntas frecuentes |
-| `style.css` | Manrope y Barlow Condensed locales, cabecera fija, foco, contraste y adaptación móvil |
-| `wind.js` | Viento del cabello y aura ascendente con WebGL 2. Si el navegador carece de soporte, se conserva la ilustración original |
-| `aura.js` | Rayos de la portada, pausa y preferencia de movimiento reducido |
-| `examples.js` | Comparación de sesiones y distribución semanal con datos ilustrativos |
-| `main.js` | Iconos Lucide y menú accesible con cierre por Escape |
-| `kurova.webp` y `marca.svg` | Ilustración de portada y símbolo de Kurova |
+La entrada de Vite es `index.html`. Conserva el contenido comercial, las anclas y las preguntas frecuentes en HTML. En `src/main.js` se registran los iconos Lucide y los módulos de interacción.
 
-Al cambiar la altura de la barra, ajusta `--header-height` para mantener visibles los destinos de navegación. Conserva el anclaje superior de la ilustración y revisa el encuadre a 320, 390, 768, 1440 y 1920 px. Comprueba también el menú en horizontal, el enlace para saltar al contenido, Tab, Escape, la apertura de preguntas con Enter y la preferencia de movimiento reducido.
+| Ruta | Responsabilidad |
+| --- | --- |
+| `src/scripts/navigation.js` | Menú móvil, foco y cierre con Escape |
+| `src/scripts/progress.js` | Métricas, sesiones de ejemplo y comparación accesible |
+| `src/scripts/week.js` | Ejemplos de rutinas de tres a cinco días |
+| `src/scripts/choices.js` | Estado de los botones de selección única |
+| `src/styles/index.css` | Orden de carga de los estilos |
+| `src/styles/tokens.css` y `base.css` | Paleta de Agarre, modos, fuentes, controles y navegación |
+| `src/styles/cover.css`, `sections.css`, `benefits.css` y `examples.css` | Portada, contenido y demostraciones |
+| `src/assets/` | Firma horizontal e ilustración de Origen en dos resoluciones |
+
+La entrada de 1.65 s anima el radio compartido por el recorte y los anillos de Agarre sobre la misma imagen de Origen. Al terminar, hero.js activa los rayos de aura.js y el viento de wind.js si hay WebGL 2. Con movimiento reducido se muestra directamente la imagen estática. El botón de pausa también permite saltar la entrada. Mantén el titular y la firma fuera de las imágenes. Barlow Condensed 800 cursiva y Manrope variable se sirven localmente desde Fontsource.
+
+Antes de entregar, comprueba los enlaces de sección bajo la cabecera, la apertura y cierre del menú a ambos lados de 820 px, la portada a ambos lados de 760 px, el gráfico, las tres frecuencias y las preguntas con teclado. Los ejemplos se reinician al recargar.
 
 El [plan de implementación en Rust](PLAN-RUST.md) describe el trabajo futuro de la app móvil y la API.

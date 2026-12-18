@@ -1,3 +1,5 @@
+import { connectChoices } from './choices.js'
+
 const examples = [
   {
     exercise: 'Press de banca con barra',
@@ -54,36 +56,5 @@ function showMetric(index) {
   selectSession(3)
 }
 
-const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
-const weeks = [
-  ['Cuerpo completo', null, 'Cuerpo completo', null, 'Cuerpo completo', null, null],
-  ['Torso', 'Pierna', null, 'Torso', 'Pierna', null, null],
-  ['Empuje', 'Tirón', 'Pierna', null, 'Torso', 'Pierna', null]
-]
-
-function showWeek(index) {
-  const items = weeks[index].map((workout, day) => {
-    const item = document.createElement('li')
-    const label = document.createElement('span')
-    label.textContent = days[day]
-    item.classList.toggle('training', Boolean(workout))
-    item.append(label, workout ?? 'Descanso')
-    return item
-  })
-  document.querySelector('.calendar').replaceChildren(...items)
-}
-
-function connectChoices(selector, render) {
-  const buttons = document.querySelectorAll(selector)
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      buttons.forEach(option => option.setAttribute('aria-pressed', option === button))
-      render(index)
-    })
-  })
-  render(0)
-}
-
 bars.forEach((bar, i) => bar.addEventListener('click', () => selectSession(i)))
 connectChoices('figure .choices button', showMetric)
-connectChoices('.week .choices button', showWeek)

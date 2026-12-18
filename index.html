@@ -3,41 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#04060b">
+  <meta name="theme-color" content="#101115">
   <meta name="description" content="Registra series, cambia ejercicios y compara tus cargas con Kurova, la bitácora de fuerza hecha en México que funciona sin conexión.">
   <title>Kurova — Bitácora de fuerza</title>
-  <link rel="preload" as="image" href="./kurova.webp" media="(width > 760px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./kurova-mobile.webp" media="(width <= 760px)" fetchpriority="high">
   <link rel="icon" href="./marca.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./main.js"></script>
+  <link rel="stylesheet" href="./src/styles/index.css">
+  <script type="module" src="./src/main.js"></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#inicio"><img src="./marca.svg" alt="">KUROVA</a>
+      <a class="brand" href="#inicio"><img src="./src/assets/kurova.svg" width="160" height="40" alt="Kurova"></a>
       <button id="menu" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i><i data-lucide="x"></i></button>
       <nav id="nav" aria-label="Principal">
         <a href="#ventajas">Ventajas</a>
         <a href="#funciones">Funciones</a>
-        <a href="#valores">Valores</a>
-        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="#semana">Rutinas</a>
+        <a href="#kurova">Sobre Kurova</a>
+        <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="btn small" href="#kurova">Conoce Kurova <i data-lucide="arrow-down"></i></a>
+      <a class="btn small" href="#progreso">Ver demo <i data-lucide="arrow-down-right"></i></a>
     </div>
   </header>
   <main id="contenido" tabindex="-1">
     <section class="hero">
-      <picture>
-        <source media="(width <= 760px)" srcset="./kurova-mobile.webp">
-        <img class="art" src="./kurova.webp" width="1672" height="941" fetchpriority="high" alt="">
-      </picture>
-      <div class="aura" aria-hidden="true"></div>
+      <div class="scene" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="./src/assets/kurova-mobile.webp">
+          <img class="art" src="./src/assets/kurova.webp" width="1672" height="941" fetchpriority="high" alt="">
+        </picture>
+        <div class="aura"></div>
+      </div>
+      <div class="seal" aria-hidden="true"></div>
       <button class="motion" hidden aria-label="Pausar animación">
         <i data-lucide="pause"></i><i data-lucide="play"></i>
       </button>
-      <div class="wrap">
+      <div class="wrap copy">
         <h1>Cada serie<br><em>cuenta.</em></h1>
         <p class="intro">Registra tus series, ajusta tu rutina y sigue tu progreso en el gimnasio, incluso sin conexión.</p>
         <p class="platforms">Próximamente en Android y iPhone</p>
@@ -47,23 +49,51 @@
         </div>
       </div>
     </section>
-    <section id="ventajas" aria-label="Ventajas de Kurova">
-      <div class="wrap benefits">
-        <article><i data-lucide="list-checks"></i><div><h2>Registro en un toque</h2><p>¿Mismo peso y repeticiones? Confirma la serie y el descanso empieza en automático.</p></div></article>
-        <article><i data-lucide="arrow-left-right"></i><div><h2>Flexibilidad en hora pico</h2><p>Si la máquina está ocupada, elige una alternativa para hoy y conserva tu rutina original.</p></div></article>
-        <article><i data-lucide="wifi-off"></i><div><h2>Sin conexión</h2><p>Consulta tu historial y guarda cada serie en tu teléfono, incluso en el sótano del gimnasio.</p></div></article>
-      </div>
+    <section id="ventajas" class="wrap benefits" aria-label="Ventajas de Kurova">
+      <article>
+        <h2>Un toque por serie</h2>
+        <p>¿Misma carga y repeticiones? Confirma la serie con un toque.</p>
+        <svg viewBox="0 0 200 60" aria-hidden="true">
+          <path class="guide" d="M8 12h102M8 30h75M8 48h90"/>
+          <circle cx="160" cy="30" r="23"/>
+          <path d="m149 30 8 8 15-17"/>
+        </svg>
+      </article>
+      <article>
+        <h2>Descanso a tiempo</h2>
+        <p>Elige cuánto descansar. La cuenta empieza al guardar la serie.</p>
+        <svg viewBox="0 0 200 60" aria-hidden="true">
+          <path class="guide" d="M8 30h184M8 16v28m46-24v20m46-24v28m46-24v20m46-24v28"/>
+          <path d="M8 30h115m0-16v32"/>
+        </svg>
+      </article>
+      <article>
+        <h2>Tu progreso</h2>
+        <p>Compara tus cargas con la sesión anterior, incluso sin señal.</p>
+        <svg viewBox="0 0 200 60" aria-hidden="true">
+          <path class="guide" d="M8 50h184M8 30h184M8 10h184"/>
+          <path d="m8 48 44-17 32 7 48-19 25 5 35-16"/>
+        </svg>
+      </article>
+      <article>
+        <h2>Rutinas flexibles</h2>
+        <p>¿Barra ocupada? Cambia el ejercicio de hoy sin alterar tu rutina.</p>
+        <svg viewBox="0 0 200 60" aria-hidden="true">
+          <path class="guide" d="M8 15h58c29 0 39 30 68 30h58m-10-10 10 10-10 10"/>
+          <path d="M8 45h58c29 0 39-30 68-30h58m-10-10 10 10-10 10"/>
+        </svg>
+      </article>
     </section>
     <section class="wrap split" id="funciones">
       <div>
         <h2>Tu rutina,<br><em>paso a paso.</em></h2>
         <ol class="steps">
           <li><h3>Elige cómo empezar</h3><p>Crea tu rutina o pide una propuesta según tu objetivo, experiencia, equipo y tiempo disponible. Puedes editarla antes de empezar o abrir una sesión libre.</p></li>
-          <li><h3>Registra lo que hiciste</h3><p>Anota el peso en kilos o libras, marca el calentamiento y registra repeticiones o segundos. Si cambias de ejercicio, cada variante conserva sus propias cargas.</p></li>
+          <li><h3>Registra lo que hiciste</h3><p>Anota el peso en kilos o libras, marca el calentamiento y registra repeticiones o cronometra una plancha. Si cambias de ejercicio, cada variante conserva sus propias cargas.</p></li>
           <li><h3>Vuelve con una referencia</h3><p>Consulta tu última sesión al abrir el ejercicio. Si el peso y las repeticiones se mantienen durante varias sesiones comparables, Kurova te lo señala.</p></li>
         </ol>
       </div>
-      <figure>
+      <figure id="progreso" tabindex="-1" aria-label="Ejemplo interactivo de progreso">
         <div class="choices" role="group" aria-label="Métrica de progreso">
           <button aria-pressed="true">Repeticiones</button>
           <button aria-pressed="false">Peso</button>
@@ -79,41 +109,30 @@
         <figcaption>Selecciona una barra para comparar las sesiones de ejemplo.</figcaption>
       </figure>
     </section>
-    <section class="wrap week" aria-labelledby="week-title">
-      <div class="week-head">
-        <h2 id="week-title">¿Cuántos días puedes entrenar?</h2>
-        <div class="choices" role="group" aria-label="Días de entrenamiento por semana">
-          <button aria-pressed="true">3 días</button>
-          <button aria-pressed="false">4 días</button>
-          <button aria-pressed="false">5 días</button>
+    <section id="semana" class="week" aria-labelledby="week-title">
+      <div class="wrap">
+        <div class="week-head">
+          <h2 id="week-title">Tu semana de entrenamiento.</h2>
+          <div class="choices" role="group" aria-label="Días de entrenamiento por semana">
+            <button aria-pressed="true">3 días</button>
+            <button aria-pressed="false">4 días</button>
+            <button aria-pressed="false">5 días</button>
+          </div>
         </div>
+        <p>Elige una frecuencia para ver un ejemplo de rutina semanal.</p>
+        <ul class="calendar" aria-live="polite" aria-atomic="true"></ul>
       </div>
-      <p>Elige una frecuencia para ver un ejemplo de rutina semanal.</p>
-      <ul class="calendar" aria-live="polite" aria-atomic="true"></ul>
     </section>
     <section class="wrap tools" aria-labelledby="tools-title">
       <h2 id="tools-title">Dentro y fuera <em>del gimnasio.</em></h2>
-      <div class="benefits">
+      <div class="extras">
         <article>
-          <i data-lucide="map-pin"></i>
-          <div>
-            <h3>Tu gimnasio y los cercanos</h3>
-            <p>Guarda el gimnasio donde estás inscrito. Si cambias de zona, busca en el mapa por colonia o usa tu ubicación para ver dónde entrenar cerca.</p>
-          </div>
+          <h3>Encuentra dónde entrenar</h3>
+          <p>Guarda tu gimnasio o busca otro por colonia. También puedes usar tu ubicación para ver opciones cercanas.</p>
         </article>
         <article>
-          <i data-lucide="timer"></i>
-          <div>
-            <h3>Tiempo de ejercicio y descanso</h3>
-            <p>Cronometra una plancha y guarda los segundos que aguantaste. Al confirmar la serie, comienza la cuenta regresiva del descanso que elegiste.</p>
-          </div>
-        </article>
-        <article>
-          <i data-lucide="ruler"></i>
-          <div>
-            <h3>Medidas corporales</h3>
-            <p>Si quieres seguir tus medidas, anota el peso y los contornos de cintura, brazo o cadera. Consulta los cambios por fecha en tu historial privado.</p>
-          </div>
+          <h3>Registra tus medidas</h3>
+          <p>Anota tu peso y los contornos de cintura, brazo o cadera. Revisa los cambios por fecha en tu historial privado.</p>
         </article>
       </div>
     </section>
@@ -129,12 +148,8 @@
       </div>
     </section>
     <section id="valores" class="wrap values">
-      <h2>Nuestros <em>valores.</em></h2>
-      <div class="benefits">
-        <article><i data-lucide="sliders-horizontal"></i><div><h3>Claridad</h3><p>El peso y las repeticiones van primero. Tú eliges cuándo ver más detalles sobre tu esfuerzo.</p></div></article>
-        <article><i data-lucide="calendar-check"></i><div><h3>Constancia sin presión</h3><p>Si te tomas una pausa, tu historial te espera. Al volver, puedes retomar la última rutina a tu ritmo.</p></div></article>
-        <article><i data-lucide="lock-keyhole"></i><div><h3>Privacidad</h3><p>Tu bitácora empieza en tu teléfono. Tú decides si quieres activar el respaldo en la nube o exportar tus datos.</p></div></article>
-      </div>
+      <h2>Tu bitácora, <em>tus reglas.</em></h2>
+      <p>Al volver al gimnasio, tu rutina y tus últimas cargas te esperan en el teléfono. Tú eliges si quieres añadir detalles sobre tu esfuerzo, activar el respaldo en la nube o exportar tu historial en CSV.</p>
     </section>
     <section id="preguntas" class="wrap faq">
       <h2>Preguntas <em>frecuentes.</em></h2>
@@ -152,7 +167,7 @@
     </section>
   </main>
   <footer class="wrap bar">
-    <a class="brand" href="#inicio"><img src="./marca.svg" alt="">KUROVA</a>
+    <a class="brand" href="#inicio"><img src="./src/assets/kurova.svg" width="160" height="40" alt="Kurova"></a>
     <span>Hecho en México</span>
     <a href="#inicio">Volver arriba <i data-lucide="arrow-up"></i></a>
   </footer>
