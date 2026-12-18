@@ -77,7 +77,7 @@ void main() {
   }
 
   // El primer fotograma coincide con la imagen, incluso si la textura llega tarde.
-  float intensity = smoothstep(0.0, 1.15, time);
+  float intensity = smoothstep(0.0, .95, time);
   vec3 ink = texture(art, uv + intensity * offset / size).rgb;
   float blue = smoothstep(.04, .54, ink.b - ink.r);
   color = vec4(ink + vec3(.06, .24, .42) * blue * light * intensity, 1.0);

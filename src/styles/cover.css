@@ -102,7 +102,13 @@ h1 em { color: var(--énfasis) }
     padding: calc(var(--header) + clamp(230px,62vw,370px)) 0 42px;
   }
   .art, .scene::after { width: 100% }
-  .scene::after { background-image: url('../assets/kurova-mobile.webp') }
+  .scene::after {
+    background-image: url('../assets/kurova-mobile.webp');
+    background-image: image-set(
+      url('../assets/kurova-mobile.avif') type('image/avif'),
+      url('../assets/kurova-mobile.webp') type('image/webp')
+    );
+  }
   .scene::before { background: linear-gradient(180deg,transparent 24%,#020408e0 41%,#020408 62%),linear-gradient(90deg,#02040899,transparent 70%) }
   h1 { font-size: min(18.7vw,102px); margin-bottom: 20px }
   .intro { font-size: 16px; max-width: 27em }
@@ -111,6 +117,18 @@ h1 em { color: var(--énfasis) }
   .actions .btn { min-height: 50px; padding: 0 16px }
 }
 
+@media (max-width: 480px) and (min-height: 500px) and (max-height: 660px) {
+  .hero {
+    --art-height: clamp(300px, 55svh, 360px);
+    --cy: calc(var(--header) + 17svh);
+    --radius: min(24vw, 14svh);
+    padding-top: calc(var(--header) + 32svh);
+    padding-bottom: 22px;
+  }
+  h1 { font-size: min(18.7vw, 11svh); margin-bottom: 14px }
+  .platforms { margin-top: 10px }
+  .actions { margin-top: 16px }
+}
 /* Una sola medida gobierna el recorte y los tres anillos de Agarre. */
 @property --opening {
   syntax: "<length>";

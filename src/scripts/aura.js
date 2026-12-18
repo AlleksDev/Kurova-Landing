@@ -85,7 +85,7 @@ function branch(points, depth) {
 }
 
 function discharge(track) {
-  track.nodes = branch(track.points, 3)
+  track.nodes = branch(track.points, mobile.matches ? 2 : 3)
   track.thickness = track.size * (.72 + Math.random() * .54)
   track.forks = []
   for (let i = 5; i < track.nodes.length - 5; i += 11 + Math.floor(Math.random() * 9)) {
@@ -145,7 +145,7 @@ let paused = false
 
 function resize() {
   if (!ctx) return
-  const scale = mobile.matches ? .58 : 1
+  const scale = mobile.matches ? .5 : 1
   ctx.canvas.width = Math.round(width * scale)
   ctx.canvas.height = Math.round(height * scale)
   ctx.setTransform(ctx.canvas.width / width, 0, 0, ctx.canvas.height / height, 0, 0)
@@ -183,7 +183,8 @@ function drawSparks(ctx, tip, progress) {
 }
 
 function paint() {
-  if (art.complete && decodedSource === art.currentSrc) {
+  // Preparar WebGL en la breve pausa del círculo (31–47 % de 1.65 s).
+  if (elapsed >= .51 && art.complete && decodedSource === art.currentSrc) {
     if (wind === undefined) {
       windStart = elapsed
       wind = createWind(art, background, mobile, width, height)
@@ -191,7 +192,7 @@ function paint() {
     wind?.(elapsed - windStart)
   }
   // El reloj se detiene al pausar o salir de pantalla, también durante la entrada.
-  const fade = clamp((elapsed - .3) / 1.05)
+  const fade = clamp((elapsed - .52) / .95)
   ctx.clearRect(0, 0, width, height)
   if (!fade) return
   const intensity = fade * fade * (3 - 2 * fade)
