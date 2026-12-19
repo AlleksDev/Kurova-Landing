@@ -35,4 +35,4 @@ function showWeek(index) {
   })
 }
 
-connectChoices('.week .choices button', showWeek)
+connectChoices('.week .choices input', showWeek)

@@ -26,18 +26,18 @@
 }
 .story .wrap { position: relative }
 .story h2 { font-size: clamp(4rem, 7.5vw, 7rem) }
-.story em, .story p { color: white }
+.story, .story em, .story p { color: var(--on-action) }
 .story p { font-size: clamp(1rem, 1.3vw, 1.25rem) }
 .story p + p { margin-top: 1rem }
-.faq { border-top: 1px solid var(--line); grid-template-columns: 2fr 3fr; align-items: start }
-details { border-bottom: 1px solid var(--line); color: var(--acero) }
+.faq { border-top: 1px solid var(--border); grid-template-columns: 2fr 3fr; align-items: start }
+details { border-bottom: 1px solid var(--border); color: var(--muted) }
 details[open] { padding-bottom: 1.5rem }
 summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  color: var(--paper);
+  color: var(--text);
   padding-block: 1.3rem;
   font-size: 1.1rem;
   font-weight: 800;
@@ -45,7 +45,7 @@ summary {
 }
 summary::-webkit-details-marker { display: none }
 details[open] svg { transform: rotate(180deg) }
-summary:hover, details[open] summary { color: var(--highlight) }
+summary:hover, details[open] summary { color: var(--accent) }
 @media (max-width: 1100px) {
   .split, .faq { gap: 4% }
 }

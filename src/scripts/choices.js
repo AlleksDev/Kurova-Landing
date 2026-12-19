@@ -1,15 +1,15 @@
+// Los radios nativos resuelven Tab, flechas, espacio y opciones deshabilitadas.
 export function connectChoices(selector, render) {
-  const buttons = document.querySelectorAll(selector)
-  const group = buttons[0].parentElement
-  group.style.setProperty('--count', buttons.length)
+  const radios = [...document.querySelectorAll(selector)]
+  const group = radios[0].closest('.choices')
+  group.style.setProperty('--count', radios.length)
 
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return
-      buttons.forEach(option => option.setAttribute('aria-pressed', option === button))
-      group.style.setProperty('--selected', index)
-      render(index)
-    })
-  })
-  render(0)
+  function sync() {
+    const index = radios.findIndex(radio => radio.checked)
+    group.style.setProperty('--index', index)
+    render(index)
+  }
+
+  group.addEventListener('change', sync)
+  sync()
 }

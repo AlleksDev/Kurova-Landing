@@ -6,6 +6,19 @@
   <meta name="theme-color" content="#101115">
   <meta name="description" content="Registra series, cambia ejercicios y compara tus cargas con Kurova, la bitácora de fuerza hecha en México que funciona sin conexión.">
   <title>Kurova — Bitácora de fuerza</title>
+  <script>
+    // Resolver la preferencia antes de pintar la primera superficie.
+    (() => {
+      let theme
+      try { theme = localStorage.getItem('kurova-theme') } catch {}
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.dataset.manualTheme = ''
+      } else {
+        theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      }
+      document.documentElement.dataset.theme = theme
+    })()
+  </script>
   <link rel="icon" href="./marca.svg">
   <link rel="stylesheet" href="./src/styles/index.css">
   <script type="module" src="./src/main.js"></script>
@@ -14,7 +27,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#inicio"><img src="./src/assets/kurova.svg" width="160" height="40" alt="Kurova"></a>
+      <a class="brand" href="#inicio" aria-label="Kurova, inicio"><img src="./src/assets/kurova.svg?no-inline" width="160" height="40" alt="Kurova"></a>
       <button id="menu" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i><i data-lucide="x"></i></button>
       <nav id="nav" aria-label="Principal">
         <a href="#ventajas">Ventajas</a>
@@ -23,7 +36,12 @@
         <a href="#kurova">Sobre Kurova</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="btn small" href="#progreso">Ver demo <i data-lucide="arrow-down-right"></i></a>
+      <div class="header-actions">
+        <button id="theme" type="button" aria-label="Activar modo claro">
+          <i data-lucide="sun"></i><i data-lucide="moon"></i>
+        </button>
+        <a class="btn small" href="#progreso">Ver demo <i data-lucide="arrow-down-right"></i></a>
+      </div>
     </div>
   </header>
   <main id="contenido" tabindex="-1">
@@ -95,29 +113,35 @@
         </ol>
       </div>
       <figure id="progreso" tabindex="-1" aria-label="Ejemplo interactivo de progreso">
-        <div class="choices" role="group" aria-label="Métrica de progreso">
-          <button aria-pressed="true">Repeticiones</button>
-          <button aria-pressed="false">Peso</button>
-          <button aria-pressed="false">Tiempo</button>
+        <div class="choices" role="radiogroup" aria-label="Métrica de progreso">
+          <label><input type="radio" name="metric" checked><span>Repeticiones</span></label>
+          <label><input type="radio" name="metric"><span>Peso</span></label>
+          <label><input type="radio" name="metric"><span>Tiempo</span></label>
         </div>
-        <h3 id="exercise">Press de banca con barra</h3>
-        <p id="context">Mejor serie de trabajo con 40 kg</p>
-        <div class="chart" role="group" aria-label="Selecciona una sesión">
-          <button></button><button></button><button></button><button></button>
+        <p class="chart-state" role="status">Cargando sesiones…</p>
+        <div class="report" hidden>
+          <h3 id="exercise"></h3>
+          <p id="context"></p>
+          <div class="summary" aria-live="polite" aria-atomic="true">
+            <strong id="reading"></strong>
+            <span class="delta"></span>
+          </div>
+          <div class="plot">
+            <div class="scale" aria-hidden="true"></div>
+            <div class="chart" role="group" aria-label="Sesiones de ejemplo"></div>
+          </div>
         </div>
-        <div class="axis" aria-hidden="true"><span>Hace 3 sesiones</span><span>Hoy</span></div>
-        <p class="delta" aria-live="polite"></p>
-        <figcaption>Selecciona una barra para comparar las sesiones de ejemplo.</figcaption>
+        <figcaption>Selecciona una sesión para compararla con la anterior. Datos de ejemplo.</figcaption>
       </figure>
     </section>
     <section id="semana" class="week" aria-labelledby="week-title">
       <div class="wrap">
         <div class="week-head">
           <h2 id="week-title">Tu semana de entrenamiento.</h2>
-          <div class="choices" role="group" aria-label="Días de entrenamiento por semana">
-            <button aria-pressed="true">3 días</button>
-            <button aria-pressed="false">4 días</button>
-            <button aria-pressed="false">5 días</button>
+          <div class="choices" role="radiogroup" aria-label="Días de entrenamiento por semana">
+            <label><input type="radio" name="days" checked><span>3 días</span></label>
+            <label><input type="radio" name="days"><span>4 días</span></label>
+            <label><input type="radio" name="days"><span>5 días</span></label>
           </div>
         </div>
         <p>Elige una frecuencia para ver un ejemplo de rutina semanal.</p>
@@ -167,10 +191,31 @@
       </div>
     </section>
   </main>
-  <footer class="wrap bar">
-    <a class="brand" href="#inicio"><img src="./src/assets/kurova.svg" width="160" height="40" alt="Kurova"></a>
-    <span>Hecho en México</span>
-    <a href="#inicio">Volver arriba <i data-lucide="arrow-up"></i></a>
+  <footer>
+    <div class="wrap">
+      <div class="footer-columns">
+        <div>
+          <a class="brand" href="#inicio"><img src="./src/assets/kurova.svg?no-inline" width="160" height="40" alt="Kurova"></a>
+          <p>Bitácora de fuerza en desarrollo para Android y iPhone.</p>
+        </div>
+        <section>
+          <h2>Entrenamiento</h2>
+          <a href="#funciones">Cómo funciona</a>
+          <a href="#progreso">Demo de progreso</a>
+          <a href="#semana">Rutina semanal</a>
+        </section>
+        <section>
+          <h2>Sobre Kurova</h2>
+          <a href="#kurova">Nuestra historia</a>
+          <a href="#valores">Datos y privacidad</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+        </section>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Kurova · Hecho en México</span>
+        <a href="#inicio">Volver arriba <i data-lucide="arrow-up"></i></a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

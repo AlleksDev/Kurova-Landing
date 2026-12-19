@@ -1,10 +1,24 @@
-header.over-hero { background: transparent; border-color: transparent }
+html:has(header.over-hero) {
+  scrollbar-color: var(--hero-scroll-thumb) var(--hero-bg);
+}
+header.over-hero {
+  --page: var(--hero-bg);
+  --text: var(--hero-text);
+  --accent: var(--hero-focus);
+  --focus: var(--hero-focus);
+  --hover: var(--hero-control-hover);
+  --border: var(--hero-menu-border);
+  color: var(--text);
+  background: transparent;
+  border-color: transparent;
+}
+header.over-hero .brand::after { display: none }
 header.over-hero::before {
   content: "";
   position: absolute;
   inset: 0 0 -20px;
   z-index: -1;
-  background: linear-gradient(110deg, #02050af0, #060d21c9 62%, #05143688);
+  background: var(--header-shade);
   mask-image: linear-gradient(black 60%, transparent);
   backdrop-filter: blur(8px);
   pointer-events: none;
@@ -23,7 +37,9 @@ header.over-hero::before {
   margin-top: calc(-1 * var(--header));
   min-height: calc(var(--header) + clamp(560px,44vw,780px));
   padding: calc(var(--header) + 64px) 0 64px;
-  background: #020408;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  --focus: var(--hero-focus);
 }
 .scene { position: absolute; inset: 0; isolation: isolate; z-index: -2 }
 .art, .scene::after {
@@ -66,10 +82,10 @@ img.art { background: url('../assets/kurova-preview.webp?inline') var(--art-x) t
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #020918cc;
-  border: 1px solid #ffffff70;
+  background: var(--motion-bg);
+  border: 1px solid var(--motion-edge);
 }
-.motion:hover { background: #143fa1 }
+.motion:hover { background: var(--motion-hover) }
 .motion svg { margin: auto; width: 18px; display: block }
 .motion:not(.paused) .lucide-play, .motion.paused .lucide-pause { display: none }
 @media (max-width: 760px) {
@@ -81,12 +97,12 @@ img.art { background: url('../assets/kurova-preview.webp?inline') var(--art-x) t
 }
 h1 { font-size: clamp(5rem,9.2vw,10.3rem); line-height: .87; margin: 0 0 26px -.025em }
 h1 em { color: var(--énfasis) }
-.intro { font-size: clamp(17px,1.32vw,21px); line-height: 1.6; max-width: 24em }
-.platforms { font-size: .94rem; color: #c3d5ff; margin-top: 14px; font-weight: 700 }
+.intro { color: var(--hero-muted); font-size: clamp(17px,1.32vw,21px); line-height: 1.6; max-width: 24em }
+.platforms { font-size: .94rem; color: var(--hero-caption); margin-top: 14px; font-weight: 700 }
 .actions, .secondary { display: flex; align-items: center }
 .actions { margin-top: 34px; gap: 32px; flex-wrap: wrap }
 .secondary { min-height: 44px; font-weight: 700; gap: 10px; font-size: 15px }
-.secondary:hover { color: var(--highlight) }
+.secondary:hover { color: var(--hero-focus) }
 @media (max-width: 1050px) {
   .intro { max-width: 21em }
   .scene::before { background: linear-gradient(90deg,#020408 4%,#020408ca 46%,transparent 80%) }

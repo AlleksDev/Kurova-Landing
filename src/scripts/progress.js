@@ -5,7 +5,7 @@ const examples = [
     exercise: 'Press de banca con barra',
     context: 'Mejor serie de trabajo con 40 kg',
     values: [7, 8, 8, 10],
-    unit: 'repeticiones'
+    unit: 'reps'
   },
   {
     exercise: 'Sentadilla con barra',
@@ -20,41 +20,88 @@ const examples = [
     unit: 's'
   }
 ]
-const sessions = ['Hace 3 sesiones', 'Hace 2 sesiones', 'Sesión anterior', 'Hoy']
-const bars = document.querySelectorAll('.chart button')
-let metric = examples[0]
 
-function selectSession(index) {
-  const { values, unit } = metric
-  bars.forEach((bar, i) => bar.setAttribute('aria-pressed', i === index))
-  let comparison = 'Primera sesión del ejemplo'
-  if (index > 0) {
-    const change = values[index] - values[index - 1]
-    const changeUnit = unit === 'repeticiones' && Math.abs(change) === 1 ? 'repetición' : unit
-    comparison = change === 0
-      ? 'Igual que la sesión anterior'
-      : `${Math.abs(change)} ${changeUnit} ${change > 0 ? 'más' : 'menos'} que la sesión anterior`
+const report = document.querySelector('.report')
+const state = document.querySelector('.chart-state')
+const chart = report.querySelector('.chart')
+const scale = report.querySelector('.scale')
+const reading = report.querySelector('#reading')
+const delta = report.querySelector('.delta')
+
+function selectSession({ values, unit }, index) {
+  Array.from(chart.children).forEach((bar, i) => {
+    bar.setAttribute('aria-pressed', i === index)
+  })
+  reading.textContent = `${values[index]} ${unit}`
+  if (!index) {
+    delta.textContent = 'Primera sesión'
+    return
   }
-  const result = document.querySelector('.delta')
-  result.textContent = `${sessions[index]} · ${values[index]} ${unit}`
-  const detail = document.createElement('span')
-  detail.textContent = comparison
-  result.append(detail)
+  const change = values[index] - values[index - 1]
+  const comparison = change === 0
+    ? 'Sin cambio'
+    : `${change > 0 ? '+' : '−'}${Math.abs(change)} ${unit}`
+  const session = index === values.length - 1 ? 'Hoy' : `Sesión ${index + 1}`
+  delta.textContent = `${session} · ${comparison} respecto a la anterior`
 }
+
+function sessionBar(index) {
+  const button = document.createElement('button')
+  const label = document.createElement('span')
+  const column = document.createElement('span')
+  const tip = document.createElement('span')
+  label.className = 'session-label'
+  column.className = 'column'
+  tip.className = 'tip'
+  tip.setAttribute('aria-hidden', 'true')
+  column.append(tip)
+  button.append(column, label)
+  button.addEventListener('click', () => selectSession(activeMetric, index))
+  button.addEventListener('keydown', event => {
+    if (event.key === 'Escape') button.classList.add('dismissed')
+  })
+  for (const type of ['pointerleave', 'blur']) {
+    button.addEventListener(type, () => button.classList.remove('dismissed'))
+  }
+  return button
+}
+
+let activeMetric
 
 function showMetric(index) {
-  metric = examples[index]
-  const { exercise, context, values, unit } = metric
-  document.querySelector('#exercise').textContent = exercise
-  document.querySelector('#context').textContent = context
-  const maximum = Math.max(...values)
-  bars.forEach((bar, i) => {
-    bar.style.setProperty('--height', 82 * values[i] / maximum + '%')
-    bar.textContent = values[i]
-    bar.setAttribute('aria-label', `${sessions[i]}, ${values[i]} ${unit}`)
+  const metric = examples[index]
+  activeMetric = metric
+  const { values, exercise, context } = metric
+  state.hidden = values.length > 0
+  report.hidden = !values.length
+  if (!values.length) {
+    state.textContent = `Aún no hay sesiones de ${exercise.toLowerCase()}. Elige otra métrica.`
+    return
+  }
+
+  report.querySelector('#exercise').textContent = exercise
+  report.querySelector('#context').textContent = context
+  const step = Math.max(1, Math.ceil(Math.max(...values) / 4))
+  const ticks = [4, 3, 2, 1, 0].map(level => {
+    const tick = document.createElement('span')
+    tick.textContent = level * step
+    return tick
   })
-  selectSession(3)
+  scale.replaceChildren(...ticks)
+  if (chart.childElementCount !== values.length) {
+    chart.replaceChildren(...values.map((_, i) => sessionBar(i)))
+  }
+  values.forEach((value, i) => {
+    const bar = chart.children[i]
+    const today = i === values.length - 1
+    const name = today ? 'Hoy' : 'Sesión ' + (i + 1)
+    const amount = value + ' ' + metric.unit
+    bar.setAttribute('aria-label', name + ', ' + amount)
+    bar.querySelector('.session-label').textContent = today ? 'Hoy' : 'S' + (i + 1)
+    bar.querySelector('.column').style.setProperty('--height', 100 * value / (4 * step) + '%')
+    bar.querySelector('.tip').textContent = amount
+  })
+  selectSession(metric, values.length - 1)
 }
 
-bars.forEach((bar, i) => bar.addEventListener('click', () => selectSession(i)))
-connectChoices('figure .choices button', showMetric)
+connectChoices('#progreso .choices input', showMetric)

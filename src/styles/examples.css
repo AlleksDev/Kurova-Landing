@@ -1,114 +1,218 @@
-figure {
-  background: #191b22;
-  border: 1px solid var(--line);
-  padding: clamp(1rem, 3vw, 3rem);
-  margin: 0 auto;
-  width: min(100%, 600px);
-  min-width: 0;
-}
 .choices {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(var(--count, 3), minmax(0,1fr));
+  grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+  background: var(--inset);
   padding: 4px;
-  background: var(--tinta);
+  border-radius: 9px;
+  color: var(--muted);
 }
 .choices::before {
   content: "";
   position: absolute;
   inset: 4px auto 4px 4px;
   width: calc((100% - 8px) / var(--count, 3));
-  transform: translateX(calc(var(--selected, 0) * 100%));
-  background: var(--action);
+  transform: translateX(calc(var(--index, 0) * 100%));
+  background: var(--selected);
+  border-radius: 5px;
   z-index: -1;
 }
-.choices button {
-  font-weight: 800;
-  padding: .5rem .15rem;
-  min-height: 44px;
-  text-decoration: none;
-}
-.choices [aria-pressed=true] { color: white }
-@media (hover: hover) {
-  .choices [aria-pressed=false]:hover { background: #7198ff26 }
-}
-figure h3 { margin-block: 2rem .35rem }
-.chart {
+.choices label {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6%;
-  height: 210px;
-  margin-block: 1.5rem .5rem;
-  align-items: end;
-  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+  place-items: center;
+  min-height: 44px;
+  border-radius: 5px;
+  font-size: .94rem;
+  font-weight: 700;
 }
-.chart button {
-  background: var(--acero);
-  color: var(--ground);
-  font-weight: 800;
-  font-size: 1.25rem;
-  height: var(--height);
+.choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices input:checked + span { color: var(--on-action); font-weight: 800 }
+.choices label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px }
+.choices input:disabled { cursor: not-allowed }
+.choices input:disabled:not(:checked) + span { color: var(--disabled) }
+.choices label:has(:disabled) { background: repeating-linear-gradient(-65deg,transparent 0 5px,var(--border) 5px 6px) }
+@media (hover: hover) {
+  .choices label:has(input:enabled:not(:checked)):hover { background: var(--hover); color: var(--accent) }
+}
+figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: clamp(1rem, 2.5vw, 2.5rem);
+  margin: 0 auto;
+  width: min(100%, 600px);
+  min-width: 0;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+figure h3 { margin-block: 1.75rem .35rem; font-size: 1.35rem }
+#context, figcaption, .delta, .scale, .session-label { color: var(--muted); font-size: .9rem }
+.chart-state:not([hidden]) {
+  min-height: 22rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.chart-state:not([hidden]) ~ figcaption { display: none }
+.summary {
   display: flex;
-  justify-content: center;
-  padding-top: .75rem;
+  align-items: center;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.35rem;
 }
-.chart [aria-pressed=true] { background: var(--action); color: white; box-shadow: 0 -5px var(--highlight) }
-.chart button:hover { background: var(--highlight); color: var(--ground) }
-.axis { display: flex; justify-content: space-between }
-.axis, figcaption { color: var(--acero); font-size: .875rem }
-.delta { margin-block: 1.5rem 1rem; font-weight: 800; color: var(--paper) }
-.delta span { display: block; color: var(--highlight) }
-.week { background: var(--paper); color: var(--ground) }
-.week p { margin-block: 1rem 2rem; color: #474952 }
+#reading { font: italic 800 2.7rem/1 Barlow, sans-serif }
+.delta { color: var(--accent); font-weight: 800; text-wrap: pretty }
+.plot { position: relative; margin: 3.25rem 0 3.4rem; height: 184px }
+.scale {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: .8rem;
+}
+.scale span { display: flex; align-items: center; height: 0 }
+.scale span::after {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  right: 0;
+  border-top: 1px dashed var(--border);
+}
+.scale span:last-child::after { border-top-style: solid }
+.chart {
+  position: absolute;
+  inset: 0 0 0 2rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.chart button { position: relative; display: flex; justify-content: center; align-items: end }
+.column {
+  position: relative;
+  display: block;
+  width: min(65%, 62px);
+  height: var(--height);
+  border: 1px solid var(--bar-edge);
+  background: var(--bar);
+  border-radius: 4px 4px 0 0;
+}
+.chart [aria-pressed=true] .column {
+  background: var(--bar-active);
+  border-color: var(--bar-active);
+}
+.chart [aria-pressed=true] .column::before {
+  content: "";
+  position: absolute;
+  inset: 7px auto auto 50%;
+  width: 17px;
+  height: 10px;
+  transform: translateX(-50%) skewX(-16deg);
+  background: repeating-linear-gradient(90deg, var(--on-action) 0 3px, transparent 3px 7px);
+}
+.session-label { position: absolute; top: calc(100% + .5rem); font-weight: 700 }
+[aria-pressed=true] .session-label { color: var(--accent); font-weight: 800 }
+.tip {
+  position: absolute;
+  bottom: calc(100% + .4rem);
+  left: 50%;
+  translate: -50% 3px;
+  white-space: nowrap;
+  border: 1px solid var(--control-border);
+  padding: .2rem .48rem;
+  border-radius: 5px;
+  font-size: .82rem;
+  font-weight: 800;
+  background: var(--tooltip);
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+}
+.chart button:not(.dismissed):is(:hover,:focus-visible) .tip {
+  opacity: 1;
+  translate: -50% 0;
+  pointer-events: auto;
+  z-index: 1;
+}
+.chart:has(button:hover) button:not(:hover) .tip { opacity: 0 }
+.chart button:hover .column { border-color: var(--accent) }
+.chart button:focus-visible { outline-offset: 1px }
+.chart button:focus-visible .column { border-color: var(--focus) }
+figcaption { border-top: 1px solid var(--border); padding-top: 1rem; text-wrap: pretty }
+@container (max-width: 410px) {
+  .choices label { font-size: .84rem }
+  .summary { flex-direction: column; align-items: start }
+  .tip { font-size: .76rem; padding-inline: .28rem }
+  .plot { height: 152px }
+}
+@container (max-width: 300px) {
+  .choices { margin-inline: -.5rem }
+  .choices label { font-size: .77rem }
+}
+.week {
+  background: var(--inset);
+  border-block: 1px solid var(--border);
+}
+.week p { margin-block: 1rem 2rem }
 .week-head { display: flex; align-items: center; gap: 1.5rem; justify-content: space-between }
 .week h2 { max-width: 13em }
-.week .choices { background: #dde0ea; flex: none; width: min(100%, 330px) }
-.week :focus-visible { outline-color: var(--tinta) }
+.week .choices { flex: none; width: min(100%, 340px); background: var(--surface) }
 .calendar {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   list-style: none;
-  gap: 4px;
+  gap: .5rem;
 }
-.calendar li { background: #e2e5ed; padding: 1.25rem .4rem; font-weight: 800; text-align: center }
-.calendar .training { background: var(--ground); color: var(--paper) }
+.calendar li {
+  padding: 1.25rem .35rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.calendar .training { background: var(--training); color: var(--text) }
 .calendar li > span {
   display: block;
   text-transform: uppercase;
   font: italic 800 1.5rem/1 Barlow, sans-serif;
   margin-bottom: 1rem;
 }
-.training > span { color: var(--highlight) }
-@media (max-width: 950px) {
-  .week-head { flex-direction: column; align-items: start }
-  .calendar { grid-template-columns: 1fr }
-  .calendar li { display: flex; justify-content: space-between; align-items: center; padding: 1rem }
-  .calendar li > span { margin: 0 }
-  .calendar li { gap: .5rem }
-  .calendar li div { text-align: right }
-}
-@media (max-width: 470px), (min-width: 821px) and (max-width: 950px) {
-  figure .choices { margin-inline: -.5rem }
-  .choices button { font-size: .875rem }
-  .chart { height: 170px }
-  .axis, figcaption { font-size: .81rem }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .chart button { transition: height .25s ease-out, background-color .16s }
-}
+.training > span { color: var(--accent) }
 .calendar li div { display: grid; align-items: center }
 .calendar li div span { grid-area: 1 / 1 }
 .calendar [aria-hidden=true] { opacity: 0; transform: translateY(4px) }
+@media (max-width: 950px) {
+  .week-head { flex-direction: column; align-items: start }
+  .calendar { grid-template-columns: 1fr }
+  .calendar li { display: flex; justify-content: space-between; align-items: center; padding: 1rem; gap: .5rem }
+  .calendar li > span { margin: 0 }
+  .calendar li div { text-align: right }
+}
 @media (max-width: 365px) {
-  figure .choices button { font-size: .78rem }
   .calendar li { padding-inline: .65rem; font-size: .9rem }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .choices::before { transition: transform .32s cubic-bezier(.22,.8,.25,1) }
-  .choices button { transition: background-color .2s, color .2s }
+  .choices::before { transition: transform .22s cubic-bezier(.22,.8,.25,1) }
+  .choices label { transition: background-color .18s }
+  .column { transition: height .32s ease-out, background-color .18s, border-color .18s }
+  .tip { transition: translate .16s, opacity .16s }
   .calendar li, .calendar li > span { transition: background-color .36s, color .36s }
   .calendar li div span { transition: opacity .22s .12s, transform .28s .1s ease-out }
   .calendar [aria-hidden=true] { transition: opacity .12s, transform .12s }
+}
+@media (forced-colors: active) {
+  .choices label:has(:checked), .chart [aria-pressed=true] .column { outline: 2px solid Highlight }
+  .choices label:has(:focus-visible) { outline: 3px dashed CanvasText }
 }

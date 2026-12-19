@@ -14,7 +14,7 @@ document.addEventListener('click', event => {
 document.addEventListener('focusin', event => {
   if (!nav.contains(event.target) && event.target !== menu) setMenu(false)
 })
-window.matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false))
+window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false))
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     setMenu(false)
