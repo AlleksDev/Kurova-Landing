@@ -8,8 +8,8 @@
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
-  gap: .75rem;
-  padding: clamp(1.25rem, 1.8vw, 2rem);
+  gap: 1.75rem;
+  padding: clamp(2rem, 1.8vw, 2rem);
   background: var(--surface);
   clip-path: polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
 }

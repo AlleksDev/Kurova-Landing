@@ -38,9 +38,9 @@ summary {
   justify-content: space-between;
   gap: 1rem;
   color: var(--text);
-  padding-block: 1.3rem;
-  font-size: 1.1rem;
-  font-weight: 800;
+  padding: 1.4rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 400;
   list-style: none;
 }
 summary::-webkit-details-marker { display: none }
